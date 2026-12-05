@@ -243,7 +243,7 @@ def test_review_svg_views_are_semantic_accessible_and_truthful(
     assert b'data-visual-contract="motif-balance.candidate-duplex/v2"' in candidate
     assert "5\u2032\u21923\u2032".encode() in candidate
     assert "3\u2032\u21925\u2032".encode() in candidate
-    assert b"fully satisfied directional specification" in balance
+    assert b"1.0 meets the motif requirement fully" in balance
     assert b"balance_score" in balance
     assert b"Evaluator calls" in search_record
     assert b"Best observed balance_score" in search_record
@@ -288,10 +288,9 @@ def test_portfolio_labels_describe_attainable_score_references(
     current_bundle = tmp_path / "current"
     design(pairwise_spec).write(current_bundle)
     current = render_portfolio_svg(inspect_result(current_bundle, kind="bundle"))
-    assert (
-        b"directional specification satisfaction derived from model-relative attainment" in current
-    )
-    assert b"fully satisfied directional specification" in current
+    assert b"Scores are scaled to each motif's score range." in current
+    assert b"one minus the scaled score" in current
+    assert b"1.0 meets the motif requirement fully" in current
 
     assert b"null-mean-to-score-maximum" not in current
 
@@ -308,28 +307,29 @@ def test_one_html_compositor_uses_result_reading_order_and_scrolls_wide_figures(
 
     headings = (
         "Result",
-        "Design contract",
+        "Design settings",
         "Portfolio balance",
         "Selected candidate",
         "Exact records",
-        "Provenance and integrity",
+        "Files and verification",
     )
     positions = tuple(html.index(f">{heading}<") for heading in headings)
     assert positions == tuple(sorted(positions))
-    assert "Portfolio delivery" in html
-    assert "Search completion" in html
-    assert "Artifact integrity" in html
+    assert "Sequences returned:" in html
+    assert "Search stopped:" in html
+    assert "Saved files agree" in html
     assert "overall-success" not in html
     assert '<div class="states"' not in html
     assert '<p class="status-line"' in html
-    assert "<summary>Search diagnostics</summary>" in html
+    assert "<summary>Search progress</summary>" in html
     assert "Exact motif probability matrices" in html
     assert "Position" in html
     assert "Probability A" in html
     assert "0.69999999999999996" in html
-    assert "weakest specification satisfaction" in html
+    assert "The lowest score in the row is its balance" in html
+    assert "Full claim scope" not in html
     assert "sequence_space_exhausted" in html
-    assert "model-defined sequence evidence, not measurements" in html
+    assert "regulatory function require experimental measurements" in html
     assert "figure-scroll" in html
     compact = "".join(html.split())
     assert ".status-linespan{white-space:normal;}" in compact
@@ -576,9 +576,9 @@ def test_text_and_json_are_rendered_from_the_same_projection(
     payload = json.loads(render_inspection_json(inspection))
 
     assert f"Returned {pairwise_spec.count} of {pairwise_spec.count}" in text
-    assert "Status: delivery complete · search exhaustive · integrity self consistent" in text
-    assert "Portfolio delivery:" not in text
-    assert "Search completion:" not in text
+    assert f"Search stopped after {pairwise_spec.evaluations} evaluations" in text
+    assert "all possible sequences evaluated" in text
+    assert "File checks: saved files agree." in text
     assert payload == inspection.model_dump(mode="json")
 
 

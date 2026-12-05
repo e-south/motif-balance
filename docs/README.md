@@ -27,7 +27,7 @@ inputs, choose outputs, or interpret scores.
 - [Record search states](reference/search-observations.md) and [animate them](reference/playback.md).
 - [Select a fixed-size set with sequence-separation requirements](reference/portfolio-selection.md).
 - [Record the software and runtime used for a search](reference/execution-receipts.md).
-- [Run or replay the twelve-model design](../examples/twelve-motifs/README.md).
+- [Try the twelve-model design or reproduce the recorded search](../examples/twelve-motifs/README.md).
 
 ## Maintain the package
 

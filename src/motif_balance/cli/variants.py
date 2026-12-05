@@ -150,7 +150,7 @@ def diversify_command(
     ] = None,
     debug: Annotated[bool, typer.Option(help="Show the underlying exception.")] = False,
 ) -> None:
-    """Construct a checked degenerate template at selected motif sites."""
+    """Encode DNA variants in a template with variable bases."""
     try:
         if max_total_score_operations is not None and not all_members:
             raise InvalidDesign("--max-total-score-operations requires --all")

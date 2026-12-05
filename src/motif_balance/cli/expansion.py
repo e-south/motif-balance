@@ -90,12 +90,12 @@ def expand_command(
     out: Annotated[
         Path | None,
         typer.Option(
-            help="New output file, or directory for sequences, scores, and the verified handoff."
+            help="New output file or directory for the sequences, scores, and expansion record."
         ),
     ] = None,
     debug: Annotated[bool, typer.Option(help="Show the underlying exception.")] = False,
 ) -> None:
-    """Keep qualifying nucleotide alternatives at fixed selected motif sites."""
+    """Find DNA variants that keep selected motif positions and strands."""
     try:
         if max_total_score_operations is not None and not all_members:
             raise InvalidDesign("--max-total-score-operations requires --all")

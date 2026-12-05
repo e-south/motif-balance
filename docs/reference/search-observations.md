@@ -1,11 +1,10 @@
-# Observing search recovery
+# Record search progress
 
-Use observations when an experiment needs to distinguish best-so-far recovery
-from the states currently explored by each search chain. The optimizer,
-evaluation budget, RNG stream, selected portfolio, and canonical bundle remain
-unchanged. Specify the checkpoints and quality thresholds needed for the comparison.
-Request exact incumbent receipts when an illustration needs to show the actual
-best sequence at a particular amount of search effort.
+Use `design_observed` to record the best sequence found so far and the sequences
+the search is currently exploring. Specify when to save a snapshot and which
+scores to record. Request an exact evaluation count to get the best sequence
+found by that point. Recording these values leaves the search and returned
+sequences unchanged.
 
 Use [playback](playback.md) to display the recorded sequences and scores.
 
@@ -57,18 +56,19 @@ portfolio, observation = design_observed(
 encoded = observation.model_dump_json().encode("utf-8")
 # Reload and verify the recorded sequences and scores.
 replayed = read_search_observation(encoded)
-# Check that replay preserves the observation exactly.
+# Check that the verified record matches the original.
 assert replayed == observation
 # Collect the exact evaluation counts requested for best-sequence snapshots.
 calls = ", ".join(str(row.evaluations) for row in observation.incumbents)
 # Print the search budget used and the recorded snapshot counts.
-print(f"{observation.evaluation_count} evaluations; exact incumbent calls: {calls}")
+print(f"{observation.evaluation_count} evaluations. Best sequence recorded at: {calls}")
 ```
 
 Targets above are illustrative model-score thresholds, not biological cutoffs.
 The example uses a budget greater than one. Exact incumbent counts must
 be distinct, increasing, and no greater than the requested search budget.
-Import the observation helpers from `motif_balance.api`. Only current directional design requests are accepted.
+Import the observation helpers from `motif_balance.api`. Use a `design-spec/v3`
+request.
 
 To compare initialization methods, supply `initialization="independent"` to
 both `design` and `design_observed`. Observation remains passive within each
@@ -81,11 +81,12 @@ starts, or the available evaluator budget if smaller.
 `method="greedy"` uses the same starting sequences and records
 `greedy_multistart_v1` or `greedy_independent_starts_v1`.
 `method="random"` records `uniform_random_v1` and has no chain initialization.
-All methods use the same passive quality retention and exact target-hit
-accounting. Replay selects the recorded engine and rejects unknown identities
-or a relabeled trajectory. There is no automatic method selection.
-Only explicit `method="exhaustive"` calls enumerate and record `exhaustive_v1`.
-Annealed, greedy, and random calls remain bounded at every legal sequence length.
+Each method uses the same rules to save sequences that meet score thresholds
+and to record the first evaluation at which each target is reached.
+Verification repeats the method recorded with the observations and checks
+that the results agree. Use `method="exhaustive"` to score every sequence.
+That method records `exhaustive_v1`. Annealed, greedy, and random searches
+use the requested evaluation budget.
 See [methods](../methods.md#explicit-comparison-methods) for the complete policy.
 
 ## What is recorded
@@ -98,11 +99,10 @@ See [methods](../methods.md#explicit-comparison-methods) for the complete policy
   empty state tuple. Random snapshots record the incumbent, not fictitious moves.
 - Target hits are the exact first evaluator-call indices, observed during
   scoring. An unreached target has a null hit, not a zero or a fabricated time.
-- `incumbents` contains one receipt per declared `incumbent_evaluations` count.
-  Each holds the literal best evaluation at that call, including its sequence,
-  selected sites, and per-motif scores. It can fall inside a multi-score proposal
-  and is not a chain-state snapshot. If enumeration finishes before the requested
-  call, its incumbent is null; the final sequence is not relabeled as a later result.
+- `incumbents` records the best sequence found by each evaluation count in
+  `incumbent_evaluations`, with its sites and motif scores. This can be partway
+  through a step that scores several sequences. If the search finishes before
+  the requested count, that entry is null.
 - Move counts distinguish attempted, accepted, sequence-changing, improving,
   and decreasing transitions. Improvements refer to the public hard minimum.
 
@@ -119,13 +119,12 @@ sets overlap, rather than partitioning scores into disjoint bins. The caller
 declares 1–1,024 retained sequences per threshold (default 64), subject to the
 combined size limits below.
 
-For each threshold, retention keeps the exact distinct evaluated sequences
-with the lowest SHA-256 sequence hashes, using the sequence as the collision
-tie-breaker. This is a deterministic hash-priority sample, not elite ranking.
-Repeated evaluator calls count toward `qualifying_evaluations`, but not
-`unique_sequences` or additional retained alternatives. Every retained row is
-the original authoritative evaluation. No additional score calls, RNG draws,
-unbounded observer seen-set, or search decisions are introduced.
+For each threshold, save the qualifying sequences with the lowest SHA-256
+hashes. Break hash ties by sequence order. Evaluating the same sequence twice
+adds to `qualifying_evaluations` each time and counts once in `unique_sequences`.
+Each saved row contains the sequence and scores recorded when the search
+evaluated it. Recording adds no new evaluations or random draws and leaves
+the search decisions unchanged.
 
 `quality_samples` records the threshold, qualifying calls, encountered unique
 sequence count, and retained evaluations, including an explicit empty tuple
@@ -156,25 +155,22 @@ optimizer encounter set into uniform sequence-space samples.
 
 ## Limits and verification
 
-The caller declares 2–256 snapshots, at most 32 score targets, and at most 32
-exact incumbent counts. Admission bounds projected snapshot, incumbent, and sample bases, repeated identifiers,
-match metadata, and serialized bytes before search. Unchecked model copies are
-revalidated. An independent 64 MiB serialized-byte check precedes return.
-Observation records are strict, immutable `search-observation/v4` objects.
-`read_search_observation(bytes)` refuses payloads above 64 MiB before parsing
-and reruns the deterministic search to verify snapshots, counts, identities,
-first hits, exact incumbents, and quality-sample membership. Verification costs another search; measure it
-separately from optimization. An unknown schema or replay mismatch fails.
+Request 2–256 snapshots, up to 32 score targets, and up to 32 evaluation
+counts at which to save the best sequence. Before searching, the program
+checks the model and estimates how much space the sequences, motif matches,
+and other recorded details will use. The finished `search-observation/v4`
+record must fit within 64 MiB.
 
-Only the current observation schema is accepted. Retained historical observations
-remain tied to their producing software; do not relabel their bytes or adapt them
-implicitly during replay.
-No canonical portfolio or published run-manifest schema changes here.
+`read_search_observation(bytes)` accepts records up to 64 MiB and reruns the
+recorded search to check the snapshots, counts, sequence identifiers,
+first target hits, best sequences, and saved samples. Verification takes
+another search. The reader reports an error if the format is unsupported
+or the results differ.
 
-The caller owns byte storage and must bound file reads before supplying bytes.
-Observations are not inserted into canonical bundles, and are not full proposal
-histories, uniform sequence-space samples, or proof of convergence. Sparse
-snapshot curves must not be presented as exact trajectories between samples.
+Save observations separately from the design results. Limit file reads to
+64 MiB before passing bytes to the reader. A plot can show the recorded
+observations at their actual evaluation counts. The search may have proposed
+other sequences or improved the score between those counts.
 
 For ordinary result interpretation, return to [methods](../methods.md) and
 [the public contract](public-contract.md).

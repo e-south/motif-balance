@@ -37,14 +37,14 @@ Position         A         C         G         T
 Rows follow motif positions; columns follow A, C, G, T. At this first position,
 the prepared model favors G. Models up to eight positions show every row; wider
 models show the first three and last two. Display rounding leaves the model
-unchanged. Use `cra.model_dump_json(indent=2)` for all positions and provenance
-at full precision.
+unchanged. Use `cra.model_dump_json(indent=2)` to see the source details and
+unrounded probabilities at every position.
 
 ## Prepare a JASPAR count matrix
 
 Download one profile in JASPAR count format, preserving its accession and
-version. From the repository checkout, this small format example demonstrates
-conversion with an equal-frequency A/C/G/T background:
+version. In the Motif Balance repository folder, try the included example
+with an equal-frequency A/C/G/T background.
 
 ```bash
 # Convert source counts into a probability model with an explicit background.

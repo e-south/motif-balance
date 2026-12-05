@@ -57,6 +57,5 @@ Continue with the [ArgR/Cra tutorial](quickstart.md) in that directory.
 The separate [twelve-model example](../examples/twelve-motifs/README.md)
 runs from the repository root.
 
-For reproducible work, record the installed package version and preserve the project's
-`uv.lock`. A source checkout can contain changes beyond the latest release. Record
-its commit and any local changes rather than identifying it solely as that release.
+To reproduce a search, keep the package version and the project's `uv.lock`.
+If you ran from a source checkout, record its commit and any local edits.

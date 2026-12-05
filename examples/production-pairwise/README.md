@@ -1,10 +1,7 @@
 # Bounded pairwise search example
 
 Search for eight distinct 12-base sequences satisfying two synthetic `seek`
-requirements. The request uses the current directional contract and 4,096
-scoring evaluations. Its sequence space is too large for that budget to enumerate,
-so it uses bounded annealed search. The constructed models carry no biological
-interpretation.
+requirements. Simulated annealing evaluates up to 4,096 candidates.
 
 ```bash
 # Validate the input motifs and search settings without running a search.
@@ -19,12 +16,10 @@ uv run motif-balance inspect motif-pair-result \
 ```
 
 Run from an installed checkout as described in the [quickstart](../../docs/quickstart.md).
-Output paths must not exist. Inspect delivery and search completion separately:
-returning eight sequences does not prove that the best possible balance was found.
-The search SVG shows recorded best-so-far checkpoints, not a continuous trajectory
-or convergence proof.
+Choose new output paths. The number of sequences returned tells you whether the
+search filled the request. The SVG shows the best score found at the recorded
+evaluation counts.
 
 Use the [four-motif example](../synthetic-multimotif/README.md) to add requirements.
-Exact-wheel provenance is a separate advanced operation; follow the
-[execution workspace reference](../../docs/reference/execution-receipts.md) when
-it is needed, rather than treating attestation as a prerequisite for this example.
+To save the precise software version and package file used in a run, use an
+[execution workspace](../../docs/reference/execution-receipts.md).

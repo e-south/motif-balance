@@ -31,7 +31,7 @@ def assess_command(
     left: Annotated[
         Path,
         typer.Argument(
-            exists=True, dir_okay=False, readable=True, help="Left canonical YAML/JSON motif model."
+            exists=True, dir_okay=False, readable=True, help="First motif file in YAML or JSON."
         ),
     ],
     right: Annotated[
@@ -40,7 +40,7 @@ def assess_command(
             exists=True,
             dir_okay=False,
             readable=True,
-            help="Right canonical YAML/JSON motif model.",
+            help="Second motif file in YAML or JSON.",
         ),
     ],
     length: Annotated[
@@ -56,7 +56,7 @@ def assess_command(
             exists=True,
             dir_okay=False,
             readable=True,
-            help="Additional desired model; repeat once for four-model joint assessment.",
+            help="Add a third or fourth motif file in YAML or JSON.",
         ),
     ] = None,
     format_name: Annotated[
@@ -68,7 +68,7 @@ def assess_command(
     ] = None,
     debug: Annotated[bool, typer.Option("--debug", help="Show the underlying exception.")] = False,
 ) -> None:
-    """Assess base conflicts without sequence search; optional exact joint assessment."""
+    """Assess base conflicts among two to four motifs without sequence search."""
     try:
         if out is not None and os.path.lexists(out):
             raise ArtifactError(
@@ -91,10 +91,9 @@ def assess_command(
         for path in paths:
             if path.suffix.lower() not in {".json", ".yaml", ".yml"}:
                 raise InvalidMotif(
-                    "Assessment requires two canonical YAML/JSON motif models.",
+                    "Each input must be a motif-model/v2 file in YAML or JSON.",
                     field="motif",
-                    hint="Prepare one explicit motif-model/v2 file per input; "
-                    "do not supply a multi-model database.",
+                    hint="Use one motif per file.",
                 )
         if additional:
             joint = assess_motifs(

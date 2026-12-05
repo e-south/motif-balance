@@ -38,7 +38,7 @@ def _read_observation(path: Path) -> bytes:
 
 
 def animate_command(
-    observation: Annotated[Path, typer.Argument(help="Recorded SearchObservation JSON file.")],
+    observation: Annotated[Path, typer.Argument(help="Saved search recording in JSON format.")],
     out: Annotated[Path, typer.Option("--out", help="New output file.")],
     format_name: Annotated[
         Literal["html", "svg", "png", "gif", "mp4"], typer.Option("--format")
@@ -90,7 +90,7 @@ def animate_command(
     ] = None,
     debug: Annotated[bool, typer.Option("--debug")] = False,
 ) -> None:
-    """Replay recorded search states beside a sampled best-score trace."""
+    """Animate a recorded search and show the best score so far."""
     try:
         _require_new_inspection_output(out, field="out")
         if out.suffix.lower() != "." + format_name:

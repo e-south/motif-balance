@@ -20,31 +20,33 @@ avoid satisfaction is one minus the strongest unwanted attainment.
 low balance can reflect a weak desired match or an unwanted match that remains
 strong.
 
-Zero and one are the theoretical raw-score extrema over a single motif-width
-word, rescaled to a common range. The reported score scans all placements and
-strands. Embedding a maximum-scoring word can attain one, but a complete sequence
-need not attain zero as its strongest match. Under nonuniform background, the
-most probable nucleotide can differ from the highest log-odds nucleotide.
+For a DNA segment the width of the motif, zero and one on the normalized scale
+correspond to the lowest and highest possible raw scores. Motif Balance scores
+every window on the requested strands and reports the highest score. A window
+that scores zero can still be outscored by another window. With an unequal
+nucleotide background, the most probable base can differ from the base with the
+highest log-odds score.
 [Methods](methods.md#scoring-a-candidate) defines this calculation.
 
-## Distinguish recovery from delivery
+## Understand which sequences were saved and selected
 
-Best-score checkpoints report computational progress at evaluation counts, not
-elapsed time or every improvement. A bounded search reports what it found.
-A balance of one reaches the objective's upper bound; a lower recovered score
-does not by itself establish an optimum. The best observed
-sequence is recorded separately from the selected portfolio because separation
-constraints can exclude it.
+At selected evaluation counts, the search records the highest balance it has
+found so far. A balance of one is the highest possible score. If a search tests
+only part of the sequence space and stops below one, a better sequence may
+remain. The result records the highest-scoring sequence separately because
+the requested separation between sequences can exclude it from the final set.
 
-A portfolio meets the requested count and sequence separation. A retained elite
-pool is a bounded set encountered during search. An arrangement collection picks
-representatives by site geometry. [Expansion](expand-sequences.md) supplies
-sequence alternatives within a selected layout. These outputs have different
-selection rules; none estimates the total number of possible solutions.
+A portfolio is a set of the requested size that meets the requested separation
+between sequences. The saved pool contains candidates the search kept for later
+selection. An arrangement collection selects representatives with different
+site arrangements. [Expansion](expand-sequences.md) finds sequence variants
+that keep the exact site positions and strands of a selected layout. Counts
+describe the sequences found under the search and selection limits.
 
-If constrained selection reaches its work limit, feasibility remains unresolved.
-That differs from proving that the supplied pool cannot meet the request. Read
-the reported completion and delivery fields before comparing outcomes.
+If selection reaches its work limit without finding a set, it may still be
+possible to meet the request with the saved candidates. Check the reported
+status to see whether selection reached a limit or established that the
+candidates could not meet the request.
 
 ## Biological interpretation
 
@@ -57,4 +59,4 @@ differences.
 
 Chromatin, cooperativity, construct context, and assay effects require separate
 models or experiments. Compare repeated designs under the same model and scoring
-rules, and test recovered candidates in the biological context of interest.
+rules, and test the returned sequences in the biological context of interest.

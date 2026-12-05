@@ -1,10 +1,8 @@
 # Annealed four-motif example
 
 Search for four distinct eight-base sequences under four synthetic `seek`
-requirements. The current directional contract scores the weakest of all four
-satisfactions, using the same design and inspection operations as the pairwise
-example. The 2,048-evaluation budget uses bounded annealed search, not complete
-enumeration. The constructed models carry no biological interpretation.
+requirements. Balance is the lowest of the four normalized motif scores.
+Simulated annealing evaluates up to 2,048 candidates.
 
 ```bash
 # Validate the input motifs and search settings without running a search.

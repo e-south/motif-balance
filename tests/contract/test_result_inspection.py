@@ -60,7 +60,7 @@ def test_bundle_inspection_replays_every_product_plane(
     }
     html = render_html(inspection).decode()
     assert portfolio.manifest.bundle_id in html
-    assert "Provenance and integrity" in html
+    assert "Files and verification" in html
     assert "Exact records" in html
     assert str(tmp_path) not in html
     assert "https://" not in html

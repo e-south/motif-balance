@@ -11,13 +11,12 @@ choices. It returns a **structural score**, not a predicted optimization score,
 binding probability, or proof that the requested sequence can attain that score.
 Here, structural means motif-column arrangement, not molecular structure.
 
-Use the current [source installation](installation.md) or a build containing
-this API.
+Follow the [installation guide](installation.md) to set up Motif Balance.
 
 ## Assess two files from the terminal
 
-From the source checkout, use the two canonical models already supplied with
-the synthetic example:
+In the Motif Balance repository folder, use the two motif files supplied with
+the synthetic example.
 
 ```bash
 # Compare the two motifs at the requested length before searching DNA.
@@ -44,11 +43,11 @@ reverse-strand preferences are complemented once. Shaded columns and symbols
 distinguish positive from zero local conflict. These are **model preferences
 before sequence search**, not a designed sequence or selected binding sites.
 There is deliberately no duplex sequence or observed-base coloring in this view.
-The score favors less conflict; logo height shows information in bits, not regret.
+The score favors less conflict. Logo height shows positional information in bits.
 
-Inputs must be single canonical YAML/JSON `motif-model/v2` records with
-explicit backgrounds. A MEME database or raw count file is not silently reduced
-to its first motif; [prepare the model explicitly](motif-models.md) first.
+Use one motif per file in YAML or JSON. Each file must follow the
+`motif-model/v2` format and specify background base frequencies. For MEME
+databases or raw count files, [prepare the desired motif](motif-models.md) first.
 Malformed models, symlink inputs, invalid lengths/strands, and operation-limit
 refusals return exit code 2. `--debug` exposes the underlying exception; ordinary
 errors explain the correction without a traceback.

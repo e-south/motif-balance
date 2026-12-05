@@ -43,15 +43,15 @@ candidates.
 
 ## Default search
 
-The default policy runs a bounded multi-start annealed local search, including
-when the budget could cover the entire sequence space. An evaluation means scoring one complete
-candidate against every requirement; initialization and repeated candidates
-also consume this budget.
+By default, Motif Balance runs simulated annealing from several starting
+sequences within the evaluation budget. Each evaluation scores one complete
+sequence against all requirements. Starting sequences and repeated sequences
+also count toward the budget. Choose `exhaustive` to enumerate all sequences.
 
-The default `related` initialization uses eight internal states, or fewer when
-the budget is below eight. It begins with one uniform random sequence and
-perturbs seven copies at `max(1, round(0.02 × length))` distinct positions.
-These states are part of one seeded run. To use independent uniform starts,
+The default `related` initialization uses up to eight starting sequences, with
+fewer when the budget is below eight. It draws one uniformly random sequence
+and changes `max(1, round(0.02 × length))` distinct positions in each additional
+copy. The starting sequences share one search and one seed. To draw each independently,
 pass `initialization="independent"` from Python. The recorded engine distinguishes
 `annealed_multistart_v1` from `annealed_independent_starts_v1`.
 
@@ -65,17 +65,16 @@ The versioned move and acceptance rules are implemented in
 [search policy](../src/motif_balance/search/policy.py) and
 [proposal generation](../src/motif_balance/search/moves.py).
 
-The best evaluated sequence is recorded separately from each state's current
-sequence. An evaluated proposal can improve that record even if the search
-does not adopt it as a current state. Checkpoint curves therefore show best
-recovery, not the complete history of accepted moves.
+The search records the best sequence it has evaluated, including proposals
+that it rejected. Search progress plots show that best score at recorded
+evaluation counts.
 
 ## Explicit comparison methods
 
 Python `design(spec, method=...)` and `design_observed` accept `"annealed"`,
 `"greedy"`, `"random"`, or `"exhaustive"`. They share scoring, evaluation accounting, retention
 and selection. The CLI exposes the same choices through `design --method`,
-with `annealed` as the unchanged default. `--check` reports both the requested
+with `annealed` as the default. `--check` reports both the requested
 method and planned search kind; completed output names the actual recorded engine.
 
 Greedy search uses the same related or independent starts as annealed search.
@@ -120,8 +119,9 @@ meeting that constraint. It never relaxes the requested count or distance.
 A bounded selection limit is reported separately from demonstrated infeasibility.
 See [design inputs](design-spec.md) and [portfolio selection](reference/portfolio-selection.md).
 
-The result bundle preserves the request, motif contents, candidates, matches
-and manifest. Publication refuses existing destinations and verification replays
-scores. A bounded run establishes what was recovered with that effort; a
-complete enumeration establishes the optimum for those inputs. Comparisons
-across models or conditions require explicit controls and repeated runs.
+The result folder contains the request, motif models, selected sequences, match
+scores, and run summary. Choose a new output folder for each run. Use
+`motif-balance inspect` to recalculate and check scores in a saved result.
+A search with a fixed evaluation budget reports the best sequence it found.
+Scoring every possible sequence establishes the optimum for those inputs.
+Comparisons across models or conditions require controls and repeated runs.

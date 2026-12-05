@@ -86,12 +86,10 @@ reviews remain regenerable outputs outside that bundle.
 | Playback | `playback-inspection/v2` |
 | Attested execution | `motif-balance.execution-workspace/v1` |
 
-Bounded search engines use version 2; explicit exhaustive enumeration uses
-version 1. Earlier bounded runs and unsupported formats require their producing
-software. The degenerate-library reader additionally supports explicit v2 replay;
-its unchanged quality rule but different evaluation accounting is described in
-[the library guide](../diversify-sequences.md). Versions are not inferred or
-silently converted.
+Bounded search engines use version 2. Exhaustive enumeration uses version 1.
+The degenerate-library reader accepts explicit `variant-library/v2` and
+`variant-library/v3` records. The [library guide](../diversify-sequences.md)
+explains how each version counts evaluations.
 
 [Result integrity](../../RELIABILITY.md) defines deterministic encoding,
 publication, and verification. Model scores and verified files establish a

@@ -191,11 +191,11 @@ def _execution_table(inspection: ResultInspection) -> str:
         return ""
     rows = _rows(
         [
-            ("Workspace", execution.workspace_id),
-            ("Producer revision", execution.producer_revision),
-            ("Release artifact", execution.release_artifact_name),
-            ("Release SHA-256", execution.release_artifact_sha256),
-            ("Runtime package tree SHA-256", execution.runtime_package_tree_sha256),
+            ("Run folder ID", execution.workspace_id),
+            ("Source commit", execution.producer_revision),
+            ("Package file", execution.release_artifact_name),
+            ("Package file SHA-256", execution.release_artifact_sha256),
+            ("Installed package files SHA-256", execution.runtime_package_tree_sha256),
             ("Receipt SHA-256", execution.receipt_sha256),
             ("Manifest SHA-256", execution.manifest_sha256),
             ("Started", execution.started_at_utc),
@@ -210,19 +210,17 @@ def _execution_table(inspection: ResultInspection) -> str:
 
 def _execution_details(inspection: ResultInspection) -> str:
     table = _execution_table(inspection)
-    return "" if not table else _details("Execution provenance", table)
+    return "" if not table else _details("Software and run details", table)
 
 
 def _search_section(inspection: ResultInspection) -> str:
     payload = render_search_svg(inspection)
     if payload is None:
-        return "<p>No checkpoint record was retained for this result.</p>"
+        return "<p>Search progress is available when the result includes scores over time.</p>"
     svg = payload.decode()
     return (
         f'<div class="figure-scroll" aria-label="Search record figure">{svg}</div>'
-        "<p>This is a running maximum of the recorded published hard score. "
-        "It does not show accepted-state history, literal hill climbing, chain dynamics, "
-        "convergence, or global optimality.</p>"
+        "<p>Each point shows the highest balance found by that evaluation count.</p>"
     )
 
 
@@ -303,7 +301,7 @@ def _exact_records(inspection: ResultInspection) -> str:
                 "Exact motif probability matrices",
                 probability_note + probability_table,
             ),
-            _details("Recorded checkpoints", checkpoint_note + checkpoint_table),
+            _details("Recorded search scores", checkpoint_note + checkpoint_table),
         )
     )
     printed = "".join(
@@ -311,23 +309,27 @@ def _exact_records(inspection: ResultInspection) -> str:
             f"<h3>Candidate table</h3>{candidate_note}{candidate_table}",
             f"<h3>Motif match table</h3>{match_note}{match_table}",
             f"<h3>Exact motif probability matrices</h3>{probability_note}{probability_table}",
-            f"<h3>Recorded checkpoints</h3>{checkpoint_note}{checkpoint_table}",
+            f"<h3>Recorded search scores</h3>{checkpoint_note}{checkpoint_table}",
         )
     )
     return f'<div class="screen-records">{screen}</div><div class="print-records">{printed}</div>'
 
 
 def _provenance_section(inspection: ResultInspection) -> str:
+    comparison = {
+        "self_consistent": "Saved records and file checksums",
+        "external_bundle_id": "Supplied result ID",
+        "external_execution_identities": "Supplied run folder ID, checksums, and source commit",
+    }[inspection.integrity.trust_basis]
     provenance = _rows(
         [
-            ("Problem", inspection.problem.problem_id),
-            ("Run", inspection.run.run_id),
-            ("Bundle", inspection.run.bundle_id),
-            ("Package", inspection.run.package_version),
-            ("Runtime contract", inspection.run.runtime_contract),
+            ("Design ID", inspection.problem.problem_id),
+            ("Run ID", inspection.run.run_id),
+            ("Result ID", inspection.run.bundle_id),
+            ("Package version", inspection.run.package_version),
+            ("Runtime identifier", inspection.run.runtime_contract),
             ("Build lock SHA-256", inspection.run.build_lock_sha256),
-            ("Trust basis", inspection.integrity.trust_basis),
-            ("Checked identities", ", ".join(inspection.integrity.checked_identities) or "none"),
+            ("Checked against", comparison),
         ]
     )
     motif_rows = "\n".join(
@@ -338,28 +340,29 @@ def _provenance_section(inspection: ResultInspection) -> str:
         "</tr>"
         for motif in inspection.problem.motifs
     )
+    file_categories = {"canonical": "Run record", "derived": "Export"}
     artifact_rows = "\n".join(
         "<tr>"
-        f"<td>{escape(item.role)}</td><td><code>{escape(item.path)}</code></td>"
+        f"<td>{file_categories[item.role]}</td><td><code>{escape(item.path)}</code></td>"
         f"<td>{item.bytes}</td><td><code>{item.sha256}</code></td>"
         "</tr>"
         for item in inspection.artifacts
     )
     motif_table = _table(("Motif", "Width", "Model digest", "Source"), motif_rows)
-    artifact_table = _table(("Role", "Path", "Bytes", "SHA-256"), artifact_rows)
+    artifact_table = _table(("File category", "Path", "Bytes", "SHA-256"), artifact_rows)
     screen = "".join(
         (
-            _details("Motif identities", motif_table),
-            _details("Artifact inventory", artifact_table),
+            _details("Motif sources", motif_table),
+            _details("Result files", artifact_table),
             _execution_details(inspection),
         )
     )
     printed = "".join(
         (
-            f"<h3>Motif identities</h3>{motif_table}",
-            f"<h3>Artifact inventory</h3>{artifact_table}",
+            f"<h3>Motif sources</h3>{motif_table}",
+            f"<h3>Result files</h3>{artifact_table}",
             (
-                f"<h3>Execution provenance</h3>{_execution_table(inspection)}"
+                f"<h3>Software and run details</h3>{_execution_table(inspection)}"
                 if inspection.execution is not None
                 else ""
             ),
@@ -367,7 +370,7 @@ def _provenance_section(inspection: ResultInspection) -> str:
     )
     return "".join(
         (
-            '<h2>Provenance and integrity</h2><div class="table-wrap">',
+            '<h2>Files and verification</h2><div class="table-wrap">',
             f"<table><tbody>{provenance}</tbody></table></div>",
             f'<div class="screen-records">{screen}</div>',
             f'<div class="print-records">{printed}</div>',
@@ -377,7 +380,7 @@ def _provenance_section(inspection: ResultInspection) -> str:
 
 def _status_line(inspection: ResultInspection) -> str:
     delivery = (
-        f"Portfolio delivery: {inspection.delivery.delivered_count}/"
+        f"Sequences returned: {inspection.delivery.delivered_count}/"
         f"{inspection.delivery.requested_count} {escape(_words(inspection.delivery.status))}"
     )
     completion_label = (
@@ -386,15 +389,19 @@ def _status_line(inspection: ResultInspection) -> str:
         else "evaluation budget used"
     )
     completion = (
-        f"Search completion: {completion_label} at "
-        f"{inspection.search.evaluator_calls} evaluator calls "
+        f"Search stopped: {completion_label} after "
+        f"{inspection.search.evaluator_calls} evaluations "
         f"(<code>{escape(inspection.search.completion)}</code>; stop "
         f"<code>{escape(inspection.search.stop_reason)}</code>)"
     )
-    integrity = f"Artifact integrity: {escape(_words(inspection.integrity.state))}"
+    check_status = {
+        "self_consistent": "Saved files agree",
+        "externally_verified": "Verified against supplied identifiers",
+        "readable_untrusted": "Readable files, origin unverified",
+    }[inspection.integrity.state]
     return (
-        '<p class="status-line" aria-label="Independent result states">'
-        f"<span>{delivery}</span> · <span>{completion}</span> · <span>{integrity}</span></p>"
+        '<p class="status-line" aria-label="Search summary and file checks">'
+        f"<span>{delivery}</span> · <span>{completion}</span> · <span>{check_status}</span></p>"
     )
 
 
@@ -422,10 +429,10 @@ def _directional_contract(inspection: ResultInspection) -> str:
         for item in inspection.problem.motifs
     )
     return (
-        "<h3>Directional motif specifications</h3>"
-        "<p>Seek satisfaction equals model-relative attainment. Avoid satisfaction equals "
-        "1 - attainment after the same strongest-hit scan; this does not establish biological "
-        "absence.</p>" + _table(("Motif", "Direction", "Model digest"), rows)
+        "<h3>Motif requirements</h3>"
+        "<p>For a motif marked <code>seek</code>, use its normalized best-match score. "
+        "For <code>avoid</code>, use one minus that score. Balance is the lowest of "
+        "these values.</p>" + _table(("Motif", "Direction", "Model digest"), rows)
     )
 
 
@@ -447,14 +454,12 @@ def render_html(
     )
     lede = (
         f"Returned {inspection.delivery.delivered_count} of "
-        f"{inspection.delivery.requested_count} requested sequences. Best observed "
-        f"weakest specification satisfaction "
-        "(balance_score) was "
+        f"{inspection.delivery.requested_count} requested sequences. The highest balance "
+        "found was "
         f"{inspection.portfolio.best_observed_score:.6g}. "
         f"{best_observed_state} The selected rank {selected.rank} candidate balances "
         f"{len(inspection.problem.motifs)} motif models at {selected.balance_score:.6g}."
     )
-    scope = " ".join(inspection.claim_scope)
     distance = (
         "no minimum distance"
         if inspection.run.min_distance_requested is None
@@ -474,29 +479,27 @@ def render_html(
             f'<h2>Result</h2><p class="lede">{escape(lede)}</p>',
             _best_observed_record(inspection),
             _status_line(inspection),
-            f'<h2>Design contract</h2><p class="contract">{escape(contract)}</p>',
+            f'<h2>Design settings</h2><p class="contract">{escape(contract)}</p>',
             _directional_contract(inspection),
             "<h2>Portfolio balance</h2>",
-            "<p>Rows retain deterministic rank order and columns retain canonical motif order. "
-            "The weakest specification satisfaction "
-            "is recorded as <code>balance_score</code>. "
-            "Numeric values are authoritative; color is only a reading aid.</p>",
+            "<p>Each row is a returned sequence, in rank order. Each motif column shows "
+            "its score for one motif requirement. The lowest score in the row is "
+            "its balance.</p>",
             '<div class="figure-scroll" aria-label="Portfolio balance figure">',
             f"{portfolio_svg}</div>",
             "<h2>Selected candidate</h2>",
-            f"<p>Rank {selected.rank} is shown by default. Supplied motif models map to one "
-            "representative match per motif, including exact strand, coordinates, overlap, "
-            "and observed-base score support.</p>",
+            f"<p>Sequence at rank {selected.rank}. The colored windows show the position "
+            "and strand of the best match to each motif.</p>",
             '<div class="figure-scroll" aria-label="Selected candidate realization figure">',
             f"{candidate_svg}</div>",
-            '<div class="scope"><h3>Interpretation boundary</h3>',
-            "<p>Predicted motif matches are model-defined sequence evidence, not measurements "
-            "of binding, occupancy, competition, cooperativity, expression, or regulatory "
-            "function.</p></div>",
+            '<div class="scope"><h3>What the scores mean</h3>',
+            "<p>The scores describe matches to the supplied motif models. Each report "
+            "describes one computational search, and its best score is the best among "
+            "the sequences it evaluated. Binding, occupancy, expression, and regulatory "
+            "function require experimental measurements.</p></div>",
             f"<h2>Exact records</h2>{_exact_records(inspection)}",
-            _details("Search diagnostics", _search_section(inspection)),
+            _details("Search progress", _search_section(inspection)),
             _provenance_section(inspection),
-            f'<p class="lede">Full claim scope: {escape(scope)}</p>',
         )
     )
     document = (

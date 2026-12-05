@@ -362,12 +362,12 @@ def _replay_equal(recorded: Any, replayed: Any) -> bool:
 
 
 def verify_library(library: VariantLibrary) -> VariantLibrary:
-    """Replay construction and check scores, selected sites, decisions, and effort.
+    """Rebuild the library and check scores, sites, decisions, and evaluation counts.
 
-    Producer version and lock are retained as declarations, not authenticated
-    provenance. Numerical fields permit 1e-12 absolute roundoff; structural
-    fields and all counters must match exactly. Replay has the same admission
-    bounds as construction and does not rerun the original design search.
+    Verification starts with the saved DNA sequence and uses the same
+    construction limits. Numeric values must agree within 1e-12. Structure
+    and counts must agree exactly. The package version and lockfile checksum
+    remain as reported in the saved record.
     """
     # Parsed models can be copied without validation; admit the full record before replay.
     library = VariantLibrary.model_validate(library.model_dump(mode="python", warnings=False))
@@ -390,7 +390,7 @@ def verify_library(library: VariantLibrary) -> VariantLibrary:
 
 
 def load_library(raw: str | bytes) -> VariantLibrary:
-    """Load a bounded JSON handoff and verify it against the authoritative scorer."""
+    """Read and verify a saved JSON library."""
     if not isinstance(raw, (str, bytes)):
         raise TypeError("library JSON must be text or bytes")
     if len(raw) > _MAX_HANDOFF_BYTES:

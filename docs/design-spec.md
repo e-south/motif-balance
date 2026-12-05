@@ -44,7 +44,7 @@ Unknown fields, duplicate YAML/JSON keys and non-finite numbers fail validation.
 Use native numbers, such as `length: 20`, rather than quoted numeric strings.
 
 Relative motif references must stay inside the specification directory and may
-not traverse symlinks. Inline models follow the [motif-model contract](motif-models.md).
+not traverse symlinks. Inline models follow the [motif file format](motif-models.md).
 Serialized YAML and JSON must declare `schema_version` for both the design and
 every structured motif. An omitted version is rejected.
 Avoidance contributes to the balance objective rather than enforcing a hard
@@ -61,17 +61,16 @@ Validation also caps the work implied by otherwise valid fields:
   or 15,000,000,000 when requesting exactly one candidate;
 - at most 10,000,000 pairwise distance base comparisons when distance is positive.
 
-Single-output searches retain at most 256 full evaluation records, which suffices
-for exact winner and elite selection. They still retain exact sequence discovery
-identities, bounded by the single-output evaluation and evaluated-base limits.
-The larger allowance changes resource admission, not proposals or acceptance.
-Increasing the requested budget also stretches the existing annealing schedule,
-so a longer run starts afresh rather than continuing a shorter run.
-Multi-output searches retain their complete pool for exact constrained selection.
+When you request one sequence, the search keeps full scores for up to 256 of
+the highest-scoring distinct sequences. It also tracks which sequences it has
+already evaluated. When you request several sequences, the search keeps all
+distinct candidates available so it can choose a set that meets the required
+separation between sequences.
+Increasing the evaluation budget extends the annealing schedule from the start
+of the run.
 
-These bounds prevent unexpectedly large allocations and calculations. Requests outside them
-fail before search. A request within them can still fail: the evaluator budget
-may produce too few unique candidates, the complete evaluated pool may contain
-no distance-feasible subset, or the bounded subset traversal may reach its node
-limit before resolving feasibility. Each state has a distinct typed error; none
-returns a partial portfolio or weakens the distance rule.
+The program checks these limits before searching. A search may still find too
+few distinct sequences, or the available sequences may be too similar to meet
+the requested distance. Selection may also reach its own work limit before
+it can decide. The error identifies which case occurred. Successful results
+meet the requested count and distance.

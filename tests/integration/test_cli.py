@@ -148,7 +148,7 @@ def test_cli_scores_one_sequence_and_exports_one_candidate_svg(tmp_path: Path) -
     assert "balance_score=" in scored.stdout
     assert designed.exit_code == 0
     assert "Returned 2 of 2 candidates" in designed.stdout
-    assert "Search stopped after exhausting 16 evaluator calls" in designed.stdout
+    assert "Search stopped after 16 evaluations (evaluation budget reached)." in designed.stdout
     assert "Result written to" in designed.stdout
     assert rendered.exit_code == 0
     assert b'id="candidate-realization-view"' in candidate_svg.read_bytes()
@@ -397,7 +397,7 @@ def test_cli_design_writes_verified_bundle(tmp_path: Path) -> None:
 
     assert result.exit_code == 0
     assert result.stdout.startswith("Returned 2 of 2 candidates")
-    assert "Bundle: bundle-" in result.stdout
+    assert "Result ID: bundle-" in result.stdout
     assert (output / "manifest.json").is_file()
 
 
@@ -537,9 +537,8 @@ def test_cli_inspection_verifies_and_exports_one_html_composition(tmp_path: Path
     )
 
     assert inspected.exit_code == 0
-    assert "Status: delivery complete · search budget exhausted · integrity self consistent" in (
-        inspected.stdout
-    )
+    assert "(evaluation budget reached)." in inspected.stdout
+    assert "File checks: saved files agree." in inspected.stdout
     assert rendered.exit_code == 0
     assert "Motif Balance result review" in review.read_text()
 
@@ -564,9 +563,8 @@ def test_cli_inspects_one_explicit_bundle_reference(tmp_path: Path) -> None:
         ],
     )
     assert inspected.exit_code == 0
-    assert "Status: delivery complete · search budget exhausted · integrity self consistent" in (
-        inspected.stdout
-    )
+    assert "(evaluation budget reached)." in inspected.stdout
+    assert "File checks: saved files agree." in inspected.stdout
     assert rendered.exit_code == 0
     assert "Motif Balance result review" in review.read_text()
 
@@ -770,7 +768,7 @@ def test_cli_executes_and_verifies_an_atomic_execution_workspace(tmp_path: Path)
 
     assert verified.exit_code == 0
     assert index["workspace_id"] in verified.stdout
-    assert "integrity externally verified" in verified.stdout
+    assert "File checks: verified against supplied identifiers." in verified.stdout
 
     candidate_svg = tmp_path / "execution-candidate.svg"
     candidate_receipt = tmp_path / "execution-candidate-receipt.json"

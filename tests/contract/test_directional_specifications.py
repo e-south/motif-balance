@@ -454,10 +454,11 @@ def test_directional_bundle_round_trips_and_inspection_discloses_model_relative_
     assert reread.model_dump(mode="python") == portfolio.model_dump(mode="python")
     assert "seek_a: seek" in text
     assert "avoid_a: avoid" in text
-    assert "1 - attainment" in text
-    assert "model-relative" in text
-    assert "Directional motif specifications" in html
-    assert "does not establish biological absence" in html
+    assert "normalized best-match score" in text
+    assert "For avoid, use one minus that score." in text
+    assert "Motif requirements" in html
+    assert "For <code>avoid</code>, use one minus that score." in html
+    assert "regulatory function require experimental measurements" in html
     assert '<th scope="row">seek_a</th><td>seek</td>' in html
     assert '<th scope="row">avoid_a</th><td>avoid</td>' in html
     assert '<th scope="row">avoid_a</th><td>target</td>' not in html
