@@ -1,8 +1,9 @@
 # Architecture grouping and ranking
 
-## Reuse the scoring context explicitly
+## Use the design's scoring settings
 
-Reuse the `DesignSpec` that defines your sequences' scoring context. Use retained sequences from a verified bundle or an explicit sequence list.
+Use the `DesignSpec` that defines how to score your sequences. Supply the
+sequences from a verified search result or provide your own list.
 The [selection guide](../choose-alternatives.md) demonstrates both.
 
 Only models, directions, length, and strands determine the scores. The
@@ -12,21 +13,16 @@ count. Even an original count that exceeds the complete sequence space does not
 prevent ranking a valid supplied pool; trying to generate that impossible
 portfolio with `design` still fails.
 
-The specification must still satisfy its
-schema and resource limits, and every motif must fit the sequence length.
-A positive `min_distance` is refused rather than silently ignored;
-use [constrained portfolio selection](portfolio-selection.md) for that contract.
-
-In particular, the first-design Python tutorial requests positive sequence
-distance. Its saved request is therefore not an architecture-ranking request.
-Changing that selection requirement must be an explicit caller decision, not
-an automatic conversion or a claim that architecture selection enforces it.
+Use a valid specification with motifs that fit the sequence length.
+For ranking, leave `min_distance` unset or set it to zero. Use
+[portfolio selection](portfolio-selection.md) for a positive minimum distance,
+as in the Python tutorial.
 
 ## What counts as an architecture?
 
-Each canonical sequence is scored once with the shared evaluator. The strongest match
-of every specification has one deterministically selected position and strand.
-Two explicit groupings use those same selected matches:
+Ranking scores each distinct sequence or duplex once. For every motif it
+uses the selected best match's position and strand. The two grouping rules
+use those same matches.
 
 - `interval_topology` replaces all distinct start/end coordinates by their sorted
   ranks, retaining equal endpoints and each labeled motif's strand. This captures
@@ -44,17 +40,16 @@ class. Forward-only requests keep reverse-complement sequences distinct. Model i
 never interchangeable. Class identity and literal sequence identity are separate;
 the result retains both `architecture_class` and exact `geometry`.
 
-Reverse-complement canonicalization occurs **before scoring**. The returned
-sequence can therefore be the reverse complement of a supplied literal.
-No sequence changes after evaluation. Replaying the canonical literal also
-makes tied selected sites independent of which orientation was supplied.
-Other equally strong placements are not enumerated. For an avoid specification,
-the selected site is its strongest unwanted match, not a desired installed site.
+When both strands are allowed, ranking scores the alphabetically first of the
+sequence and its reverse complement. Giving the same duplex in either
+orientation therefore yields the same score and the same choice when sites tie.
+Ranking uses one best match per motif, including the strongest match for an
+unwanted motif.
 
-Each class contributes its highest-balance sequence, breaking score ties by
-canonical sequence. Equal-quality representatives still have a deterministic
-order. `quality_steps` includes every tied architecture at each distinct score
-boundary; `prefixes` instead includes every supported integer collection size.
+Each class contributes its highest-balance sequence. Alphabetical sequence
+order breaks score ties within and across classes. At each distinct score
+cutoff, `quality_steps` includes all classes at that score or higher.
+`prefixes` gives one result for each available collection size.
 
 ## Read quality and differences separately
 
@@ -80,15 +75,12 @@ same scoring and equivalence policy. The distance averages have neither
 guarantee. This is quality-first distinct-class selection, not maximum
 dispersion or a measurement of all sequence alternatives within each class.
 
-If a caller needs to preserve a different order of the same representatives,
-use `motif_balance.alternatives.measure_prefixes(ranking, order)`, where `order`
-is a tuple or list of their sequence strings. It requires a complete permutation;
-it cannot add, omit, edit or rescore a representative. Each returned prefix
-reports its weakest score and separate distances in that explicit order.
-This is measurement, not a new quality or diversity-ranking policy. An unchanged
-order reuses the existing prefixes; another order performs one additional
-distance pass under the same independent caps. Retain the supplied order beside
-the result when reproducing a caller-owned collection.
+To compare the same representatives in a different order, use
+`motif_balance.alternatives.measure_prefixes(ranking, order)`. Supply every
+representative's sequence once, in a tuple or list. The function reports the
+lowest balance and the sequence, spacing, and strand differences for each
+successive collection size. A different order recalculates the distances
+under the same limits. Save the sequence order with the results to reproduce them.
 
 ## Contract and failure boundaries
 
@@ -113,17 +105,11 @@ Increasing the distance budget does not override the other limits. Oversized req
 For `n` representatives, `m` specifications and length `L`, the term estimate is
 `n*(n-1)/2 * (L*s + m*(m-1))`, where `s` is 4 for both strands and 2 for forward
 only. Preparation needs `n*m*(m-1)/2` entries when `n >= 2`; a singleton prepares
-none. The independent caps bound quadratic pair work and temporary preparation
-separately. A larger requested budget changes admission, not the distance values.
-
-Distance work is exact, not sampled. After admission, the implementation prepares
-each representative's bases, selected footprints and motif-pair separations once,
-then reuses them across comparisons. This temporary, request-local representation
-avoids repeated per-base scans; it does not change scores, orientation choices,
-or the input pool. Work estimates are not counts of Python instructions or
-runtime promises. The limits apply even when this exact calculation is fast
-on a particular machine; there is no unlimited mode or automatic retry with
-a larger budget.
+none. The limits cover both the number of comparisons and the data the program
+prepares for them. Every pair of representatives is compared. The program
+prepares each representative's bases, motif-covered positions, and distances
+between sites once and reuses them across comparisons. These limits count
+comparison work. Actual run time depends on the machine and input.
 
 The immutable `architecture-ranking/v4` record includes the full specification,
 a digest of the sorted supplied sequence multiset, input-record/literal/class
@@ -132,14 +118,10 @@ grouping, representatives, and prefixes. Its validator checks that class keys
 agree with actual selected matches and that the recorded distance
 work agrees with the representatives and satisfies all three caps.
 
-Earlier
-unreleased records are not relabeled or silently upgraded: preserve them with
-their original tool build, or rerun from trusted sequences and specification.
-
-Duplicate literals count
-as input records but are scored only once; allowed reverse complements share
-a scoring call. `search_evaluations` is always zero. Empty pools retain empty
-profiles and cannot satisfy a positive selection request.
+Duplicate sequences count as separate input records and share a scoring call.
+Reverse complements also share a call when reverse-complement equivalence
+applies. Ranking scores only the supplied sequences, so `search_evaluations`
+is always zero. An empty pool produces an empty ranking.
 
 `select_up_to(count)` returns an immutable `architecture-collection/v1` with the
 ranking digest, grouping, requested/available/delivered counts, members, weakest

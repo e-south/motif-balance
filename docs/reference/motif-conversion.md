@@ -5,13 +5,13 @@ versions:
 
 | Method | Use |
 | --- | --- |
-| `count_matrix_sqrt_n_background_prior_v1` | `motif-conversion/v2`; convert a count matrix with a position-specific background-weighted prior of `sqrt(N_i)`. New JASPAR preparation uses this method. |
-| `jaspar_counts_to_probabilities_v1` | Historical alpha conversion using a caller-supplied probability-mixture weight; readable but no longer emitted. |
-| `probability_matrix_prior_mixture_v1` | Record an upstream, data-owner conversion of a probability matrix containing zero values. |
+| `count_matrix_sqrt_n_background_prior_v1` | Convert JASPAR counts to a `motif-conversion/v2` record with a background-weighted prior of `sqrt(N_i)` at each position. |
+| `jaspar_counts_to_probabilities_v1` | Read records that specify a caller-supplied probability-mixture weight. |
+| `probability_matrix_prior_mixture_v1` | Record how zero probabilities in a source matrix were adjusted before scoring. |
 | `probability_matrix_target_background_v1` | `motif-conversion/v2`; record the source-declared background separately from an explicit target background used for regularization and scoring. |
 
-JASPAR count matrices are not silently interpreted during `design`. Convert one
-under an explicit background first. For observed count `n[i,b]`, column count
+Convert JASPAR counts to probabilities with an explicit background before using
+`design`. For observed count `n[i,b]`, column count
 `N[i]`, and background `q[b]`, the conversion uses the position-specific prior
 `alpha[i] = sqrt(N[i])` and
 `(n[i,b] + alpha[i]*q[b]) / (N[i] + alpha[i])`:
@@ -24,22 +24,20 @@ motif-balance motif prepare examples/formats/synthetic.jaspar \
   --out regulator-a.yaml
 ```
 
-Probability matrices have no effective sample size. Their separate declared
-conversion uses `(p + a*q) / (1 + a)` and requires a positive prior weight and
-an explicit source motif identity. Motif Balance validates that provenance
-when reading a canonical motif model; it does not fetch the source or choose
-the probability-matrix prior. When a data owner converts a source matrix under
-an explicit target background, the v2 conversion also records the source
-background, target background, and `explicit_target_background_v1` policy.
+The probability values alone do not specify a sample size. For a probability
+matrix, record the source motif and a positive prior weight `a` used in
+`(p + a*q) / (1 + a)`. Motif Balance checks those fields when it reads the motif
+file. Supply the source and choose the prior weight before loading the motif.
+When scoring uses a specified target background, the v2 record keeps both
+the source and target backgrounds and the policy `explicit_target_background_v1`.
 Motif Balance requires the model's scoring background to equal that declared
 target; disagreement fails before compilation or scoring.
 
-A converted file embeds the original source digest/name and conversion method.
-Count conversion also embeds the observed count, prior mass, and denominator
-for every position; probability conversion embeds its declared prior weight. A
-file cannot embed its own whole-file digest. When Motif Balance reads the
-converted file, the returned model and eventual bundle add that file's computed
-digest/name as `canonical_file_digest` and `canonical_file_name`. Design applies
-no second hidden correction.
+A converted file records the source filename, checksum, and conversion method.
+Count conversion records the observed count, prior weight, and denominator at
+each position. Probability conversion records the chosen prior weight. When
+Motif Balance reads the file, it records the converted file's own checksum and
+filename in `canonical_file_digest` and `canonical_file_name`. The search
+scores sequences against the resulting probabilities.
 
 Return to [motif inputs](../motif-models.md).

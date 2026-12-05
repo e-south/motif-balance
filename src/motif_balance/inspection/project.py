@@ -100,7 +100,10 @@ def _project_candidate(
         raise ArtifactError("inspection candidate identity does not match its sequence")
     authoritative = evaluate(candidate.sequence, problem)
     if authoritative != candidate.as_evaluation():
-        raise ArtifactError(f"inspection score replay failed for '{candidate.candidate_id}'")
+        raise ArtifactError(
+            f"The recalculated scores or motif matches for '{candidate.candidate_id}' "
+            "differ from the saved result."
+        )
     motifs = {motif.motif_id: motif for motif in spec.scored_motifs}
     matches = tuple(
         _support(motifs[match.motif_id], candidate, match) for match in candidate.matches
@@ -264,7 +267,7 @@ def project_result(source: VerifiedResultSource) -> ResultInspection:
     _check_support_limit(portfolio.spec, len(portfolio.candidates) + extra_best)
     problem = compile_design(portfolio.spec)
     if problem.problem_id != portfolio.problem_id:
-        raise ArtifactError("inspection problem replay changed the problem identity")
+        raise ArtifactError("The saved design ID differs from the ID calculated from the request.")
     distance, nearest = _distance_values(portfolio.candidates)
     candidates = tuple(
         _project_candidate(

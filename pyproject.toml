@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "motif-balance"
 version = "0.9.3"
-description = "Design compact DNA that balances supplied motif sequence preferences"
+description = "Design DNA that balances matches to several motifs"
 readme = "README.md"
 requires-python = ">=3.12,<3.15"
 license = "MIT"

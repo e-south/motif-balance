@@ -63,9 +63,8 @@ def test_bundle_distinguishes_best_observed_from_selected_portfolio(
     text = render_text(inspection)
     html = render_html(inspection).decode()
     svg = render_portfolio_svg(inspection).decode()
-    assert "Best observed balance_score" in text
-    assert "that sequence was not selected under the portfolio constraint" in text
-    assert "not selected under the portfolio constraint" in text
+    assert "Best balance found:" in text
+    assert "Best sequence found: ACAA (outside the returned set)" in text
     assert "Best observed" in html
     assert '<strong>Best observed candidate</strong> <code class="sequence">ACAA</code>' in html
     assert "not selected under the portfolio constraint" in html

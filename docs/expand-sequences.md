@@ -99,9 +99,9 @@ the collection's total sequential-work allowance up to 16 billion while keeping
 per-member and aggregate output bounds.
 
 `sequence-expansion/v1` and `expanded-collection/v1` are explicit-list records.
-They do not silently reinterpret historical `variant-library` product records.
-`load_expansion` rejects duplicate JSON keys and inputs over 64 MB, then replays
-all decisions, scores, sites, and limits. Structural parsing alone is not score
-verification. Producer version and build-lock fields are provenance declarations.
+`load_expansion` rejects duplicate JSON keys and inputs over 64 MB. It then
+repeats the expansion to check the scores, match positions and strands, and
+stopping decisions. Use the saved software version and dependency information
+to identify the environment that produced the file.
 
 </details>

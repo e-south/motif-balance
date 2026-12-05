@@ -1,16 +1,14 @@
 # Reproduce the exact software environment
 
-The canonical bundle is deterministic scientific output. Runtime facts such as
-Python, operating system, architecture, installed dependency versions, and wall
-clock time do not enter its identity. An atomic
-`motif-balance.execution-workspace/v1` retains the resolved input, exact release
-wheel, verified bundle, and `motif-balance.execution-receipt/v1`. The receipt
-binds the execution interval and runtime facts to the bundle manifest, producer
-revision, package-tree digest, search engine, and evaluation counts.
+To save the software and settings used for a search, run it in an execution
+workspace. The workspace includes the design request, the exact package file
+(`.whl`), the verified results, and a report. The report records the Python and
+dependency versions, operating system, architecture, start and end times,
+package checksum, source commit, search method, and evaluation counts.
+These details are recorded separately from the search results.
 
-Install the exact release wheel into the active environment first, and retain
-that wheel. Replace the wheel path and producer commit below with its release
-identities. Create the workspace in the same operation that performs the design:
+Install the release wheel into the active environment and keep the file.
+Provide its path and source commit when starting the search.
 
 ```bash
 # Run the request and check that the installed package matches its release wheel.
@@ -20,19 +18,11 @@ motif-balance orchestration execute design.yaml \
   --out execution-workspace
 ```
 
-The command accepts wheels only. Before and after search it compares every file
-in the wheel's `motif_balance` package tree with the running package tree and
-fails on any difference. Wheel inspection is bounded, permits only the package
-and its declared distribution metadata, and validates every `RECORD` digest.
-
-It publishes through a temporary sibling directory, self-verifies the completed
-workspace, and refuses an existing destination.
-
-Attestation proves which
-package bytes ran. The producer revision remains an externally supplied release
-identity and must be checked against the release record; it is not
-derived from the wheel. Attestation does not certify downstream acceptance or
-comparison quality.
+The command checks the wheel's file checksums and compares its Motif Balance
+files with the installed copies before and after the search. It verifies the
+complete workspace before saving it. Use a destination that does not yet exist.
+Check the source commit against the release record because the command takes
+the commit from the argument you supply.
 
 The workspace contains:
 
@@ -52,11 +42,12 @@ bundle/
   candidates.fasta
 ```
 
-Verification requires four values from an authority outside the object being
-checked: workspace ID, receipt digest, release digest, and producer revision.
+To verify the saved workspace later, use the workspace ID, report checksum,
+wheel checksum, and source commit recorded separately when the workspace was
+created.
 
 ```bash
-# Verify the saved execution against the identities retained from its producer.
+# Check the workspace against the values recorded separately.
 motif-balance inspect execution-workspace --source execution \
   --expected-workspace-id <execution-id> \
   --expected-receipt-sha256 <sha256> \
@@ -64,24 +55,16 @@ motif-balance inspect execution-workspace --source execution \
   --expected-producer-revision <40-character-commit>
 ```
 
-## Retain the workspace without changing its inventory
+## Keep a verifiable copy
 
-Storage location, backup, and retention are caller responsibilities. Preserve
-the complete execution workspace and its exact members. Keep any external
-storage metadata, caches, analysis, or manuscript files outside that root;
-adding them inside would invalidate its closed inventory.
-
-Apply the storage provider's checks separately, then inspect the product
-workspace with all four external identities above. Storage validation does not
-replace product verification, and product verification does not establish backup
-adequacy or scientific acceptance. Caller-owned passive search observations
-remain separate artifacts, not extra members of the workspace or bundle.
+Keep the entire directory as written. Store backups, analysis files, and
+optional search observations separately because the verifier checks the
+directory's exact file list.
 
 ## Supported schemas
 
-The current reader verifies `run-manifest/v7`,
-execution receipt v1, and execution workspace v1. Unknown schemas fail explicitly;
-the [public contract](public-contract.md#artifacts) owns the supported read/write
-matrix. Retain the exact wheel: a package version alone does not identify the
-bytes that ran. Retired formats require their original software; there is no
-compatibility reader or automatic migration.
+Motif Balance verifies `run-manifest/v7`, execution receipt v1, and execution
+workspace v1. See the [supported artifact formats](public-contract.md#artifacts)
+for what the software reads and writes. For files in any other format, use the
+software that wrote them. Keep the exact wheel used for the run so its checksum
+can be verified.

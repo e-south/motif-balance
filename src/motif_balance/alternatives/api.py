@@ -76,10 +76,11 @@ def _prefixes(evaluations: tuple[Evaluation, ...], *, both: bool) -> tuple[Archi
 def measure_prefixes(
     ranking: ArchitectureRanking, order: tuple[str, ...] | list[str]
 ) -> tuple[ArchitecturePrefix, ...]:
-    """Measure a complete explicit representative order, without scoring or editing.
+    """Summarize the ranked representatives in the supplied order.
 
-    Order is caller-owned and need not descend by quality. Each prefix reports
-    its actual weakest score. No subset, duplicate or new sequence is accepted.
+    Supply each ranked representative once. The function uses the existing
+    scores and measures the lowest balance and sequence differences for the
+    first representative, the first two, and so on.
     """
     if not isinstance(ranking, ArchitectureRanking):
         raise ValueError("prefix measurement requires a current architecture ranking")
@@ -105,13 +106,13 @@ def rank_architectures(
     grouping: ArchitectureGrouping = "exact_offsets",
     distance_base_budget: int = MAX_DISTANCE_BASE_COMPARISONS,
 ) -> ArchitectureRanking:
-    """Score canonical sequence classes and expose every ranked architecture prefix.
+    """Score the supplied sequences and rank distinct motif arrangements.
 
-    The pool is explicit, not sampled or searched here. Canonicalization precedes
-    scoring so duplicate reverse complements cannot change selected-site ties.
-    Selection subsequently returns unchanged evaluations, not edited candidates.
-    An explicit distance budget changes admission only, never the measurements.
-    Independent pair-count and preparation caps apply even at the maximum budget.
+    When both strands are allowed, reverse complements count as one sequence
+    before scoring. Each arrangement contributes its highest-scoring sequence.
+    The result reports the lowest balance and sequence differences at each
+    collection size. The distance budget limits the comparisons the function
+    can accept. The separate pair-count and preparation limits also apply.
     """
     if grouping not in ("exact_offsets", "interval_topology"):
         raise ValueError("grouping must be exact_offsets or interval_topology")

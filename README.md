@@ -74,7 +74,7 @@ uv run motif-balance design design.yaml --out result
 uv run motif-balance inspect result --format png --out candidate.png
 ```
 
-![ArgR and Cra logos aligned to the recovered 25-base duplex, with scores 0.855 and 0.889](https://raw.githubusercontent.com/e-south/motif-balance/a8d838d2258eef61e32f731fcef1d9f2f4d4e2a3/examples/argr-cra/candidate.png)
+![ArgR and Cra logos aligned to the 25-base duplex found by the search, with scores 0.855 and 0.889](https://raw.githubusercontent.com/e-south/motif-balance/a8d838d2258eef61e32f731fcef1d9f2f4d4e2a3/examples/argr-cra/candidate.png)
 
 Each *q* is a motif's best match, rescaled to its own score range. Balance *B*
 is the weaker score, **0.855** here. Both strands are scanned.
@@ -130,11 +130,11 @@ sequence so far.
 
 ![Recorded improvements in the twelve-model search](https://raw.githubusercontent.com/e-south/motif-balance/a8d838d2258eef61e32f731fcef1d9f2f4d4e2a3/examples/twelve-motifs/playback.gif)
 
-[Exact replay](https://github.com/e-south/motif-balance/blob/main/examples/twelve-motifs/README.md#replay-the-recorded-search)
-checks the recorded inputs and winner. Use the editable request above for a new design.
+[Repeat the example search](https://github.com/e-south/motif-balance/blob/main/examples/twelve-motifs/README.md#replay-the-recorded-search)
+to check its inputs, best sequence, and balance. Use the editable request above
+for a new design.
 
 Python 3.12–3.14 · Linux and macOS · [MIT license](https://github.com/e-south/motif-balance/blob/main/LICENSE) · [Contributing](https://github.com/e-south/motif-balance/blob/main/CONTRIBUTING.md)
 
 For study data, reproduction, and citation, use the
 [Motif Balance Study](https://gitlab.com/dunloplab/motif-balance-study).
-Publication DOI: pending.

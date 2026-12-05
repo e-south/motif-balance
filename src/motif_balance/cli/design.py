@@ -92,23 +92,21 @@ def design_command(
         typer.echo(f"Requested method: {method}; engine: {portfolio.manifest.search_engine}.")
         typer.echo(f"Best observed balance score: {best_observed.balance_score:.6g}.")
         if best_observed.sequence not in {candidate.sequence for candidate in portfolio.candidates}:
-            typer.echo(
-                "The best observed candidate was not selected under the portfolio constraint."
-            )
+            typer.echo("The best sequence found is outside the returned set.")
             typer.echo(f"Best selected balance score: {best.balance_score:.6g}.")
         if spec.min_distance is not None and spec.min_distance > 0.0:
             typer.echo(f"Requested minimum distance: {spec.min_distance:.6g}.")
         if portfolio.manifest.completion_status == "exhaustive":
             typer.echo(
-                "Search completed after exhausting all "
+                "Search completed after evaluating all "
                 f"{portfolio.manifest.evaluation_count} sequences."
             )
         else:
             typer.echo(
-                "Search stopped after exhausting "
-                f"{portfolio.manifest.evaluation_count} evaluator calls."
+                "Search stopped after "
+                f"{portfolio.manifest.evaluation_count} evaluations (evaluation budget reached)."
             )
         typer.echo(f"Result written to {out}.")
-        typer.echo(f"Bundle: {portfolio.manifest.bundle_id}")
+        typer.echo(f"Result ID: {portfolio.manifest.bundle_id}")
     except (OSError, MotifBalanceError, ValidationError, ValueError) as exc:
         _emit_error(exc, debug=debug, domain="design")

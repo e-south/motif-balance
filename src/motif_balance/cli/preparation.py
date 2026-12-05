@@ -51,7 +51,7 @@ def prepare_motif_command(
     out: Annotated[Path, typer.Option("--out")],
     debug: Annotated[bool, typer.Option("--debug")] = False,
 ) -> None:
-    """Prepare one canonical motif model from a supported source file."""
+    """Convert a JASPAR count matrix to a YAML motif model."""
 
     try:
         motif = convert_jaspar(

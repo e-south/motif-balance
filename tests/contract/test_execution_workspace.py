@@ -289,8 +289,8 @@ def test_execution_inspection_distinguishes_internal_and_external_trust(
     assert external.execution is not None
     assert external.execution.workspace_id == workspace["workspace_id"]
     html = render_html(external).decode()
-    assert "Execution provenance" in html
-    assert "Runtime package tree SHA-256" in html
+    assert "Software and run details" in html
+    assert "Installed package files SHA-256" in html
 
     external_payload = external.model_dump(mode="python")
     with pytest.raises(ValidationError, match="kind and provenance must agree"):

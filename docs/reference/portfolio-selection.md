@@ -12,8 +12,8 @@ the same class may combine better with other candidates.
 ## Continue from the ArgR/Cra design
 
 Use the `result` directory from the [README example](../../README.md#try-a-design).
-Start with its full retained pool so selection can consider several sequences
-with the same arrangement, rather than only a previously chosen representative.
+Start with the sequences kept in that directory so selection can compare
+multiple sequences from the same arrangement.
 
 ```python
 from motif_balance.artifacts import read_verified_portfolio
@@ -49,21 +49,21 @@ chosen sequence-difference requirement, not a biological cutoff. Here the
 selection is optimal within the 256 retained sequences. It does not establish
 optimality over unsearched DNA. No sequence search is run or request rewritten.
 
-## Inputs and identity
+## Supply sequences and a design request
 
-Supply a bounded tuple or list of uppercase, equal-length A/C/G/T strings and
-the current directional `DesignSpec` defining their models, directions, length,
-and strands. At least two specifications are required. Keep the generation
-request unchanged. A positive generation `min_distance` is refused, because
-this operation must not silently reinterpret it as the new separation rule.
+Supply a tuple or list of uppercase, equal-length A/C/G/T strings and the
+original `DesignSpec` with at least two motifs. Set the collection's minimum
+separation in `PortfolioPolicy`. In the original request, omit
+`min_distance` or set it to zero.
 
 For forward scanning, declare `equivalence="forward"`; for both-strand scanning,
 declare `"reverse_complement"`. The latter collapses literal reverse complements
-before scoring, using the lexically smaller sequence. The selected canonical
-sequence may therefore be the reverse complement of an input. Nothing changes
-after evaluation. This also makes selected-site ties independent of the supplied
-orientation. Permuting the pool leaves the result unchanged; duplicate literals
-change its input multiset receipt, not its scored candidates.
+before scoring, using the alphabetically first orientation. The returned
+sequence may therefore be the reverse complement of an input. Using one
+orientation for scoring also resolves site ties consistently. The input
+checksum includes duplicates. When scoring, the selector evaluates each
+distinct sequence once under the specified equivalence rule, independent of
+input order.
 
 `PortfolioPolicy` requires count, separation, minimum distance, equivalence,
 and `architectures="distinct"` or `"unrestricted"`. Its only selector is
@@ -98,37 +98,36 @@ width and full compression it is two for both strands: demanding four distinct
 architectures cannot work. This upper bound is not the attainable count;
 palindromes, tied sites, and motif preferences may reduce support further.
 
-## Quality, completion, and proof
+## Interpret the selection result
 
 Among feasible full sets, prefer the highest minimum balance, then highest
 total balance, then the lexically smallest sorted sequence tuple. Returned
-members are ordered by descending balance and lexical sequence. The exact
-finite-pool search uses bounds and a capped traversal; it can return a valid
-full witness even when the best achievable finite-pool quality is unresolved.
+members are ordered by descending balance, with ties in alphabetical sequence
+order. The selector can find a set that meets all requirements before it has
+enough information to prove that the set is the best available.
 
 | `status` | Meaning |
 | --- | --- |
-| `optimal` | A full set was found and the stated ordering is optimal within this supplied canonical pool. |
-| `feasible` | A full set satisfies every requirement; the work limit prevents an optimality certificate. |
-| `unresolved` | No full witness was found before the work limit. |
-| `pool_infeasible` | Completed finite-pool traversal proves no full set meets the requirements. |
-| `architecture_bound` | The necessary pair-placement bound rules out the requested distinct count before candidate scoring. |
+| `optimal` | The selector found the best set among the supplied sequences under the ranking rule above. |
+| `feasible` | The set meets every requirement. The work limit was reached before the selector could prove it was the best available. |
+| `unresolved` | The work limit was reached before the selector found a set that meets every requirement. |
+| `pool_infeasible` | The supplied sequences cannot form a set that meets every requirement. |
+| `architecture_bound` | The requested number of distinct arrangements exceeds the placement bound. This check runs before scoring. |
 
-Only the first two outcomes deliver members and define `quality`: their weakest
-balance. Every undelivered outcome has no members and `quality=None`, not zero
-or the quality of a partial set. For one member the separation is undefined.
-Pool infeasibility never becomes a whole-sequence-space assertion. Feasible
-sets can be useful without claiming they are optimal.
+Only `optimal` and `feasible` return sequences. Their `quality` is the weakest
+balance in the set. The other statuses return an empty set and `quality=None`.
+Separation is undefined for a single sequence. The `optimal` and
+`pool_infeasible` statuses refer to the supplied sequences.
 
 ## Work and verification
 
-Input admission reuses the supplied-pool limits: 50,000 records, ten million
-bases, and 100 million scoring-base operations. Before candidate scoring or
-quadratic preparation, selection also admits a conservative distance-work
-bound, including the selected-pair receipt measurement pass. The default is ten
-million terms; the explicit maximum is 500 million. Independent caps allow at
-most 500,000 pair measurements and 250,000 prepared motif-pair entries. No
-distance work is prepared for a singleton request or an undersized pool.
+The selector accepts up to 50,000 input records, ten million bases, and
+100 million scoring-base operations. Before scoring, it estimates the maximum
+work needed to compare sequences and report the selected pairs' distances.
+The default distance budget is ten million terms and the maximum is 500 million.
+The separate limits of 500,000 pair measurements and 250,000 motif-pair entries
+also apply. A request for one sequence or a pool smaller than the requested
+count needs no distance calculations.
 
 `work_limit` defaults to one million and accepts positive integers up to that
 cap. One unit is a popped traversal state, including pruned and terminal states.
@@ -136,20 +135,17 @@ Compatibility uses bounded bitsets rather than a dense float distance matrix.
 The search stops exactly at its limit; it does not retry with a larger allowance.
 Work bounds are not CPU-instruction counts or runtime guarantees.
 
-The immutable result binds the original request and problem, policy, sorted
-input-multiset digest, raw/literal/canonical counts, scoring calls, conservative
-distance terms, traversal work, members, selected architectures, all achieved
-pair separations, quality, and proof status. `result_digest` and `policy_digest`
-identify their canonical contents. `search_evaluations` is always zero.
+The result records the request, selection rules, counts, and work performed.
+`input_records` counts all supplied entries. `literal_sequences` counts distinct
+DNA strings. `sequence_classes` counts the groups after applying the requested
+rule for reverse complements. The selected set includes its arrangement
+classes, pairwise distances, lowest balance, and selection status.
+`result_digest` and `policy_digest` are checksums for the result and its rules.
+`search_evaluations` is zero because selection works from the supplied DNA.
 
-Parsing JSON checks structure and cross-field invariants, not scientific truth.
-Retain the explicit pool and trusted request, then call
-`verify_portfolio_selection(result, pool)` to rescore and rerun selection,
-including its proof status. Replay is additional work. Neither a digest nor
-replay proves that a supplied search archive retained every useful sequence.
-This record is not a search bundle or a scientific acceptance receipt.
+Save the original pool and request. Call
+`verify_portfolio_selection(result, pool)` to rescore its sequences and repeat
+selection, including the check for optimality within that pool.
 
-Use [supplied-candidate inspection](result-inspection.md#inspect-a-supplied-candidate)
-for the existing duplex/logo view of any selected evaluation. Selection does not
-need a second renderer, repository-specific model loader, or new file format
-adapter.
+To draw a selected sequence and its motif matches, use
+[supplied-candidate inspection](result-inspection.md#inspect-a-supplied-candidate).

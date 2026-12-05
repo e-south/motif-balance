@@ -102,7 +102,8 @@ CLI `--editable-mask` accepts one `0` or `1` per position. Existing files and
 directories are never overwritten, and exports must remain outside a saved design.
 Unsupported export options and nonbinary masks are rejected before loading or
 rescoring saved candidates. Mask length is checked against the selected DNA.
-The JSON is the complete handoff; FASTA and TSV are derived views. The SVG aligns
+The JSON stores the library and its scoring inputs. FASTA contains the sequences
+and TSV lists their scores. The SVG aligns
 the parent duplex, selected intervals, and four nucleotide rows. Cells distinguish
 jointly retained options from substitutions that pass alone. Hover text supplies
 each model's component change and selected site. Scores concern this DNA context;
@@ -113,11 +114,12 @@ Each library is limited to one billion estimated positional scoring operations,
 a conservative 64 MB JSON output bound. The byte estimate includes the DNA
 inside every substitution and motif-match record. A collection contains at most
 16 members, 50,000 combined output match records, and 64 MB of estimated JSON,
-including its source collection. These bounds are checked before constructing
-libraries; reduce the variant cap or editable positions if admission fails.
-Its members are expanded sequentially, so their scoring caches do not accumulate.
-The default total work allowance is also one billion operations. If preflight
-reports that a collection needs more total work, explicitly admit that amount:
+including its source collection. The program checks these limits before
+building libraries. If a request exceeds a limit, lower the maximum number of
+variants or reduce the number of editable positions. It expands one collection
+member at a time and frees that member's scoring cache before expanding the next.
+The default limit for the entire collection is one billion operations. Use
+`--max-total-score-operations` if the collection needs a higher limit.
 
 ```bash
 # Allow more sequential work while keeping each library's memory and size limits.
@@ -142,26 +144,22 @@ from motif_balance.variants import load_library
 library = load_library(Path("library.json").read_bytes())
 ```
 
-Use `load_library` for a JSON handoff. It rejects duplicate keys and inputs above
+Use `load_library` to read a saved library. It rejects duplicate keys and inputs above
 64 MB, then reruns the bounded diversification operation. Scores, selected sites,
 allowed bases, substitution decisions, evaluation counts, rejection counts, and
 stopping reason must agree. Numerical comparisons allow only `1e-12` absolute
 roundoff. This verifies the library without repeating the original design search.
 
-Direct `VariantLibrary.model_validate_json` checks the data structure and internal
-relationships only; it does not verify the recorded scores against the models.
-For an already parsed record, use `verify_library`. It checks the complete record
-before replay, including nested summaries and integer effort counts. A copied
-Python object is not assumed to remain valid. Producer-version and build-lock
-fields remain recorded declarations, not cryptographically authenticated history.
+Use `VariantLibrary.model_validate_json` to check the file's structure. To
+check the scores and decisions for a library you have already loaded, use
+`verify_library`. This checks the entire record before repeating the
+construction, including its summaries and evaluation counts.
 
-The current format is `variant-library/v3`, with exactly one quality rule and an
-explicit construction order. Version 1 libraries require their producing
-software; this reader rejects them rather than inferring their settings.
-`collection-variants/v1` binds one separate versioned library to every delivered member.
-Its model validates structure; replay each library with `verify_library` to check
-scores and construction decisions. Collection verification scans are separate
-from each library's reported construction count.
+`load_library` accepts `variant-library/v2` and `variant-library/v3`. New
+libraries use v3 and record the quality rule, construction order, and number
+of rescans. A `collection-variants/v1` file contains one library per selected
+sequence. Use `verify_library` for each member to check its scores and how it
+was constructed. These checks count separately from construction.
 
 ### Checking a proposed expansion
 
@@ -169,14 +167,11 @@ The constructor first checks the worst allowed score at each selected desired
 site by adding the lowest permitted contribution at each position. An expansion
 that fails this necessary quality check is rejected without enumerating it. All
 accepted members still receive a complete rescan to check the selected sites and
-any unwanted models. The nucleotide-addition order is unchanged.
+any unwanted models.
 
-The handoff separates size-limit, quality, and selected-site rejections. These
+The output reports size-limit, quality, and selected-site rejections separately. These
 counts identify the first failing check for each proposed addition, not all
 possible reasons a product could fail. Quality refers to the declared balance
 floor or parental-loss rule. It also reports how many quality failures were
 detected by the preliminary check. These are diagnostic records, not statements
 that no larger valid library exists.
-
-Version 3 records these checks and actual rescan counts. Version 2 libraries
-remain readable and replay with their recorded construction and accounting.

@@ -147,7 +147,8 @@ def test_assessment_is_a_visible_journey_with_specific_help() -> None:
     result = runner.invoke(app, ["assess", "--help"])
     assert result.exit_code == 0
     assert "without sequence search" in result.stdout
-    assert "canonical YAML/JSON" in result.stdout
+    assert "First motif file in YAML or JSON." in result.stdout
+    assert "Second motif file in YAML or JSON." in result.stdout
 
 
 @pytest.mark.parametrize("kind", ["file", "directory", "symlink", "dangling_symlink"])
@@ -199,7 +200,8 @@ def test_cli_rejects_a_multimotif_format_without_silently_choosing_a_record(tmp_
     )
     result = runner.invoke(app, ["assess", str(meme), str(right), "--length", "3"])
     assert result.exit_code == 2, result.output
-    assert "canonical YAML/JSON motif models" in result.output
+    assert "Each input must be a motif-model/v2 file in YAML or JSON." in result.output
+    assert "Use one motif per file." in result.output
     assert "hint:" in result.output
 
 

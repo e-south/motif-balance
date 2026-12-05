@@ -31,12 +31,12 @@ def score_command(
     sequence: Annotated[str, typer.Argument(help="Exact A/C/G/T sequence to score.")],
     format_name: Annotated[
         Literal["text", "json"],
-        typer.Option("--format", help="Terminal or machine-readable result."),
+        typer.Option("--format", help="Text summary or JSON."),
     ] = "text",
     out: Annotated[Path | None, typer.Option("--out", help="New output file.")] = None,
     debug: Annotated[bool, typer.Option("--debug", help="Show the underlying exception.")] = False,
 ) -> None:
-    """Score one sequence under an explicit DesignSpec."""
+    """Score an existing DNA sequence using a design request."""
 
     try:
         if out is not None and os.path.lexists(out):

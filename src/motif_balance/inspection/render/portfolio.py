@@ -65,10 +65,7 @@ def render_portfolio_svg(inspection: ResultInspection) -> bytes:
         if match.motif_id in motif_ids
     )
     display_max = max(1.0, observed_max)
-    score_description = (
-        "directional specification satisfaction derived from model-relative attainment"
-    )
-    reference_label = "1.0 fully satisfied directional specification"
+    reference_label = "1.0 meets the motif requirement fully"
     row_height = 34
     cell_width = 104
     left = 210
@@ -86,9 +83,9 @@ def render_portfolio_svg(inspection: ResultInspection) -> bytes:
     parts.extend(
         [
             '<title id="portfolio-balance-title">Portfolio balance matrix</title>',
-            '<desc id="portfolio-balance-desc">Candidate rows in deterministic rank order '
-            "and motif columns in canonical design order. Each cell reports the exact "
-            f"{score_description}; the score is not a probability.</desc>",
+            '<desc id="portfolio-balance-desc">Rows show the returned sequences in rank order. '
+            "Scores are scaled to each motif's score range. For motifs to avoid, the plot "
+            "shows one minus the scaled score. The lowest score in each row is its balance.</desc>",
             f'<rect width="{width}" height="{height}" fill="{PAPER}"/>',
             text(20, 30, "Portfolio balance", size=18, weight=650),
             text(

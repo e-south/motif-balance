@@ -1,10 +1,10 @@
 # Result inspection
 
-`inspect` verifies one explicit result, replays every published match and
-score, and creates one immutable `motif-balance.result-inspection/v5`
-projection. Text, JSON, SVG, PNG, and HTML all render that same projection. They do
-not enter the result bundle or change its identity. Verification uses a bounded snapshot of the input files, so later file changes
-cannot alter the values already checked.
+`inspect` reads a saved result and recalculates its motif matches and scores.
+Choose text to read the results, JSON (`motif-balance.result-inspection/v5`)
+to use them in code, or SVG, PNG, or HTML to view them. Every format uses the
+same checked values. The command verifies a fixed copy of the input files.
+Save visual exports outside the result directory.
 
 ## Choose one output
 
@@ -40,16 +40,15 @@ letters, and numeric text use Arial. Information-logo letters use outlined
 Arial Bold letterforms with exact information heights, independent of installed
 fonts. Labels and sequence letters remain text; Arial must be installed on the
 export host, and publication PDFs should embed it rather than substitute a
-different family. Dimensions and `viewBox`
-are explicit, and semantic group IDs support later composition.
+different family. The SVG includes its dimensions and `viewBox`. Named groups
+let you select parts of the figure in a drawing program.
 
-`--receipt-out` is optional and valid only for a candidate SVG written with
-`--out`. Its deterministic sidecar binds the exact emitted SVG digest to the
-verified bundle, selected candidate and match-projection digests, source-result
-package version, current renderer package version, and a digest of the exact
-renderer module bytes. Execution inspection also records the verified release
-identity. The sidecar is an export record; it does not enter or change the
-canonical result bundle.
+To record which checked result, candidate, and scores an SVG shows, add
+`--receipt-out` when saving a candidate SVG with `--out`. This separate file
+names the result and candidate and gives checksums for the SVG, match details,
+and drawing code. It records the package versions used to produce the result and
+draw the SVG. For a saved execution folder, it also gives the package filename,
+its checksum, and the source commit.
 
 ## Inspect a collection
 
@@ -62,8 +61,8 @@ motif-balance inspect collection.json --candidate 2 --format svg --out second.sv
 A collection file carries its models and selected sequences. Inspection rechecks
 all displayed scores and sites using those models. Text, JSON, HTML, SVG, and
 PNG outputs are available without the original search bundle. This check does
-not establish the origin or completeness of the search pool. Bundle identity
-and receipt options require a result directory.
+not establish the origin or completeness of the search pool. Use a saved result
+directory with `--expected-bundle-id` or `--receipt-out`.
 
 PNG uses the compact molecular view at 1,800 pixels wide. Set `--width` between
 400 and 4,096 pixels to adjust resolution. Images above 24 million pixels are
@@ -84,59 +83,45 @@ to draw them together.
 
 ## Inspect a supplied candidate
 
-An alternative selected from a retained pool need not be a run's winner or a
-member of its published portfolio. Use the explicit Python API
+To draw a candidate from the sequences evaluated during search, use the Python API
 `inspect_candidate(candidate: Candidate, spec: DesignSpec) -> CandidateInspection`
-from `motif_balance.inspection` to explain that candidate without inventing a
-result bundle. The [alternative-selection guide](../choose-alternatives.md)
-contains a runnable example. This operation is available through Python.
+from `motif_balance.inspection`. Pass the `design-spec/v3` request with its models.
+The [alternative-selection guide](../choose-alternatives.md) includes a runnable
+example.
 
-The operation revalidates both models, checks projection limits, compiles the
-supplied scoring context, and evaluates the sequence exactly once. Every stored
-evaluation field must match replay, including coordinates, strands, directional
-satisfaction, and constraint status. The candidate ID must match its sequence.
-It accepts `design-spec/v3` requests with explicitly supplied models.
-The original portfolio count does not have to be
-attainable, because inspection generates no portfolio.
+The function checks the models and evaluates the supplied sequence once using
+the request's scoring settings. The stored coordinates, strands, scores, and
+constraint status must agree with that evaluation. The candidate ID must
+match its sequence. This check works on one sequence at a time.
 
-The immutable `motif-balance.candidate-inspection/v2` contains the scoring
-problem, supplied model identities and candidate projection, with
+The `motif-balance.candidate-inspection/v2` record contains the scoring settings,
+models, and checked candidate details, with
 `rank_scope="caller_supplied_order"` and `validation_scope="score_replay"`.
 Serialize it with `model_dump_json()`. Pass it to the same
 `render_candidate_svg` used for result review. Without an explicit
 `candidate_rank`, this route renders the supplied rank; result review still
 defaults to portfolio rank 1. A mismatching or non-positive/non-integer selector
-fails. The existing Arial duplex/logo contract and rendering limits apply.
+fails. The candidate drawing uses the same fonts and size limits as result review.
 
-Replay establishes consistency under the models provided now, not the origin
-of those models, the candidate's original producer, the completeness of its
-pool, or the correctness of its rank. A `Candidate` does not carry an original
-model digest. Keep source receipts with the caller; JSON schema validation is
-not independent replay. This projection has no run, bundle, search or integrity
-state and cannot receive a bundle-custody SVG receipt. Portfolio and search views still require `ResultInspection`.
+Inspection verifies the sequence's score and matches using the supplied
+models. Keep the original model files and search results if you need to verify
+the sequence's origin or rank. Use `ResultInspection` for portfolio and
+search views or to record which verified result produced an SVG.
 
-## Reading order
+## Read the result
 
-Inspection supports three user outcomes:
+In the HTML report, use **Portfolio balance** to compare the returned sequences.
+Use **Selected candidate** to see the motif matches, positions, strands, and
+bases behind its scores. The review shows whether the best sequence found was
+selected, and its rank if it was.
 
-| Outcome | Question |
-| --- | --- |
-| Design a portfolio | Which ranked sequence alternatives were returned and how do their motif trade-offs differ? |
-| Explain a hypothesis | Which supplied motif models, sequence coordinates, strands, and bases produced each score? |
-| Reproduce the result | Which exact records, semantics, and identities can be checked again? |
+The result reports whether the search found the requested number of sequences
+and why it stopped. Inspection checks the saved files and recalculates the
+motif matches and scores.
 
-Delivery, search completion, and integrity are independent. A complete
-portfolio may have stopped because the evaluation budget was exhausted, while
-its artifact bytes may still be externally verified.
-
-The review leads with the portfolio because that is the product output. The
-best observed evaluation remains separate from the constrained selected set.
-For current bundles the portfolio view reports whether that sequence is a
-selected member and at which rank.
-
-The current candidate visual contract is `motif-balance.candidate-duplex/v2`.
-It renders either verified results or rescored supplied candidates through the
-same layout, independently of the motif source.
+The candidate diagram uses `motif-balance.candidate-duplex/v2`. The same layout
+shows the sequence and its motif matches whether you inspect a saved result
+or supply a sequence to score.
 
 For uniform-background models, the candidate view shows each supplied motif as
 a coordinate-aligned 0–2 bit information logo over its selected match and shows
@@ -166,8 +151,8 @@ Candidate SVG export fails clearly for a nonuniform scoring
 background because a 0–2 bit logo would imply the uniform-background convention;
 text and JSON inspection remain available.
 
-The linear HTML also provides the exact bounded motif-probability matrix as an accessible table; the logo is an
-explanatory encoding, not a substitute for those numeric values.
+The HTML report lists the base probabilities for each motif position in an
+accessible table alongside the logo.
 
 Shared coordinates are a union of positions covered by more than one representative
 window, not evidence of simultaneous occupancy.
@@ -181,21 +166,18 @@ satisfaction. The weakest satisfaction limits balance; avoid satisfaction is
 one minus the strongest scanned attainment. A strong unwanted match therefore
 reduces balance rather than disappearing from the review.
 
-The portfolio view is a candidate-by-motif matrix in deterministic rank and
-canonical motif order. Cells show directional satisfaction on a zero-to-one
-scale: attainment for seek, and one minus attainment for avoid. The same high
-value therefore means greater satisfaction in either direction. Raw attainment
-remains available in the projected match record. Neither quantity is a binding
-probability.
+In the portfolio view, each row is a ranked candidate and each column is a
+motif. A desired motif contributes its normalized match score. An unwanted
+motif contributes one minus that score. A higher value means the sequence
+better meets the requirement for that motif. The match record also gives the
+normalized match score before applying the motif's role. Both values describe
+agreement with a motif model. Binding probabilities require separate evidence.
 
-The search view is a closed diagnostic in HTML and remains directly exportable
-as SVG. It is the running maximum of recorded published hard-minimum scores
-against evaluator calls. It is not accepted-state history, literal hill
-climbing, chain dynamics, convergence evidence, or a global-optimality claim.
-Held steps preserve the recorded checkpoint values; improvement times between
-checkpoints are unknown. If the display must omit score changes, it uses
-unconnected sampled markers and discloses displayed and total counts.
-It is omitted when a result has no checkpoints.
+Open **Search progress** in the HTML report or export it as SVG. It shows the
+highest balance found by each recorded evaluation count. The steps hold the last
+recorded score between those counts. When the plot samples points to fit the display, it
+uses unconnected markers and gives both the displayed and recorded counts.
+The search view is available for results with recorded evaluation counts.
 
 ## Trust and bounds
 

@@ -23,5 +23,5 @@ def test_observation_reference_from_an_empty_directory(tmp_path):
         [sys.executable, "-c", blocks[0]], cwd=tmp_path, capture_output=True, text=True
     )
     assert run.returncode == 0, run.stderr
-    assert run.stdout.splitlines() == ["127 evaluations; exact incumbent calls: 1, 127"]
+    assert run.stdout.splitlines() == ["127 evaluations. Best sequence recorded at: 1, 127"]
     assert not list(tmp_path.iterdir())

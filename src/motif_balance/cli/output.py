@@ -36,7 +36,7 @@ def _publish_or_emit(
         raise ArtifactError(
             "Inspection output must remain outside every inspected result root.",
             field="out",
-            hint="Choose a separate review or handoff directory.",
+            hint="Choose an output folder outside the saved result.",
         )
     _write_new_file(out, payload, label="inspection output")
 
@@ -46,7 +46,7 @@ def _validate_inspection_output_path(path: Path, *, subject: Path, field: str) -
         raise ArtifactError(
             "Inspection output must remain outside every inspected result root.",
             field=field,
-            hint="Choose a separate review or handoff directory.",
+            hint="Choose an output folder outside the saved result.",
         )
 
 

@@ -25,7 +25,7 @@ PNG export requires the visualization extra.
 
 ## Replay the recorded search
 
-Use a separate checkout of the recorded recipe's release:
+Use Motif Balance 0.8.1 to reproduce the result shown above.
 
 ```bash
 git clone --branch v0.8.1 --depth 1 https://github.com/e-south/motif-balance.git motif-balance-replay
@@ -40,10 +40,9 @@ uv run python examples/twelve-motifs/reproduce.py --out twelve-motifs-demo --med
 ```
 
 Open `twelve-motifs-demo/playback.html` for play/pause and frame selection. Use a
-new output directory. The recipe checks the recovered sequence and balance
-against `expected.json`. Its evenly spaced search snapshots differ from the
-published movie's denser early sampling. The [media record](media.json) lists
-the movie's separately recorded frames and rendering settings.
+new output directory. The script checks the best sequence and balance against
+`expected.json`. The exported player samples at even intervals. The
+[movie settings](media.json) list the evaluation counts displayed above.
 
 ## Motif inputs
 

@@ -10,6 +10,6 @@ license: MIT
 repository-code: https://github.com/e-south/motif-balance
 url: https://github.com/e-south/motif-balance
 abstract: >-
-  Design DNA sequences that balance supplied motif preferences, inspect selected
-  motif sites, collect different arrangements, and expand selected layouts into
-  score-qualified nucleotide alternatives.
+  Design DNA sequences that balance matches to several motifs. Inspect motif
+  matches, select different site arrangements, and find sequence variants
+  that keep the selected sites in place.
