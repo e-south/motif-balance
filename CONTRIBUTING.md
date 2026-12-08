@@ -1,7 +1,5 @@
 # Contributing
 
-[Documentation](docs/README.md) · [Architecture](ARCHITECTURE.md)
-
 ## Development
 
 With Git and [uv](https://docs.astral.sh/uv/) installed:

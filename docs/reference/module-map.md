@@ -61,5 +61,3 @@ errors, constants, and model
 - **Playback and CLI.** Playback verifies observations, binds saved states to the
   scoring problem, and interpolates drawings without inventing scores. CLI modules
   translate files and arguments into calls to these operations.
-
-[Design contracts](../../DESIGN.md) · [Reliability](../../RELIABILITY.md) · [Security](../../SECURITY.md)

@@ -117,7 +117,6 @@ Selection orders immutable evaluations by descending balance and lexical
 sequence order. With a distance requirement, it searches for an exact-size set
 meeting that constraint. It never relaxes the requested count or distance.
 A bounded selection limit is reported separately from demonstrated infeasibility.
-See [design inputs](design-spec.md) and [portfolio selection](reference/portfolio-selection.md).
 
 ## Saved results
 

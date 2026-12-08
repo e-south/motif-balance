@@ -7,11 +7,6 @@ and permitted imports.
 DesignSpec → compile → evaluate → search → select → Portfolio → result bundle
 ```
 
-Compilation validates the request and prepares log-odds matrices. Scoring returns
-immutable sequence evaluations. Search proposes candidates; selection chooses
-among completed evaluations. Inspection verifies saved results before projecting
-them into figures or tables.
-
 ## Dependency direction
 
 Models and constants have no dependency on search, files, or rendering. Formats,
@@ -33,5 +28,3 @@ Projects that use Motif Balance are responsible for broader data acquisition,
 study design, comparisons across runs, and manuscript composition. Exchange
 released software and result files rather than import code from another repository
 checkout.
-
-[Design contracts](DESIGN.md) · [Reliability](RELIABILITY.md) · [Contributing](CONTRIBUTING.md)
