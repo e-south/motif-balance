@@ -1,7 +1,5 @@
 # Module responsibilities
 
-[Architecture overview](../../ARCHITECTURE.md)
-
 ```text
 errors, constants, and model
   <- formats, compile, scoring, and assessment

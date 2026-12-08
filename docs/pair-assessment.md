@@ -101,7 +101,4 @@ nothing. Reversing a motif can also relieve conflict: the reverse complement of 
 preference is AAA. The calculation checks both relative
 strand choices when `strands="both"`.
 
-## Calculation and reference
-
-See [pair and joint assessment reference](reference/pair-assessment.md) for definitions, formulas, returned fields,
-resource limits and verification.
+[Pair and joint assessment reference](reference/pair-assessment.md)

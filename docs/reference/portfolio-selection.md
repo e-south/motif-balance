@@ -146,6 +146,3 @@ classes, pairwise distances, lowest balance, and selection status.
 Save the original pool and request. Call
 `verify_portfolio_selection(result, pool)` to rescore its sequences and repeat
 selection, including the check for optimality within that pool.
-
-To draw a selected sequence and its motif matches, use
-[supplied-candidate inspection](result-inspection.md#inspect-a-supplied-candidate).

@@ -1,7 +1,6 @@
 # Supply motif models
 
-Start with transcription-factor motif profiles or other DNA preference models
-appropriate to your question. Motif Balance accepts position probabilities
+Motif Balance accepts position probabilities
 and an explicit background distribution. It converts these to log-odds weights
 when scoring.
 

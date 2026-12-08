@@ -5,7 +5,7 @@
 [![Python](https://img.shields.io/pypi/pyversions/motif-balance)](https://github.com/e-south/motif-balance/blob/main/pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/e-south/motif-balance/blob/main/LICENSE)
 
-Motif Balance searches for sequences that
+Motif Balance searches for DNA sequences that
 strengthen the weakest desired match while optionally limiting unwanted matches.
 Inspect the motif sites, collect different arrangements, and expand each layout
 into sequence alternatives.

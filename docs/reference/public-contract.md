@@ -1,7 +1,5 @@
 # API, commands, and saved formats
 
-[Python tutorial](../python-api.md) · [README example](../../README.md#try-a-design)
-
 ## Python
 
 The top-level interface exports `MotifModel`, `MotifSpecification`, `DesignSpec`,

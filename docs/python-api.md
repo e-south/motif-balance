@@ -154,9 +154,3 @@ nor the exclusive SVG write replaces an existing destination. In Python, search
 and writing are separate operations; a later write failure leaves the
 computed portfolio in memory, so it can be written to a different destination
 without another search.
-
-Next: [assess a pair before searching](pair-assessment.md),
-[choose architectures from a verified design](choose-alternatives.md#continue-from-a-saved-design),
-[score an existing sequence](score-sequences.md),
-[inspect a result](reference/result-inspection.md), or use the
-[API reference](reference/public-contract.md) for advanced integration.
