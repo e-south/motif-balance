@@ -10,9 +10,11 @@ strengthen the weakest desired match while optionally limiting unwanted matches.
 Inspect the motif sites, collect different arrangements, and expand each layout
 into sequence alternatives.
 
-[Documentation](https://github.com/e-south/motif-balance/blob/main/docs/README.md) ·
-[Motif models](https://github.com/e-south/motif-balance/blob/main/docs/motif-models.md) ·
-[Python tutorial](https://github.com/e-south/motif-balance/blob/main/docs/python-api.md)
+<p align="center">
+  <a href="https://github.com/e-south/motif-balance/blob/main/docs/README.md">Documentation</a> ·
+  <a href="https://github.com/e-south/motif-balance/blob/main/docs/motif-models.md">Motif models</a> ·
+  <a href="https://github.com/e-south/motif-balance/blob/main/docs/python-api.md">Python tutorial</a>
+</p>
 
 ## Try a design
 
