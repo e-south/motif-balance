@@ -43,7 +43,7 @@ positive, finite measurement for the complete source run. Cropping preserves it,
 and the subtitle explicitly labels it as full-search elapsed time. It does not
 create per-frame timestamps. Omit it when timing was not measured.
 
-Playback speed is a viewing choice. Sparse observations do not recover every
+Sparse observations do not recover every
 intermediate improvement or its elapsed search time.
 
 ## Use Python
