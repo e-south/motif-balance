@@ -4,13 +4,10 @@
 
 Treat every tracked file, test fixture, log, and built artifact as potentially
 public. Do not add private study identifiers, unpublished biological sequences,
-raw datasets, credentials, tokens, machine-local paths, or neighboring-
-repository outputs. Examples may contain synthetic motifs or biological profiles with explicit source
+raw datasets, credentials, tokens, machine-local paths, or neighboring repository outputs. Examples may contain synthetic motifs or biological profiles with explicit source
 identifiers and redistribution terms.
 
-Distribution builds and checks do not publish a package. Publishing permissions
-and release verification are described in the
-[release procedure](docs/reference/prerelease.md).
+Distribution builds and checks do not publish a package.
 
 ## Untrusted inputs and paths
 
@@ -20,14 +17,14 @@ before compilation or search.
 Readers enforce byte and record-count limits and reject symlinks. Bundle
 inspection pins the directory descriptor, reads each regular member at most
 once with `O_NOFOLLOW`, checks inode and size before and after the bounded read,
-and parses only that immutable byte snapshot. YAML uses safe duplicate-key
-rejection followed by strict schema validation.
+and parses only that immutable byte snapshot. YAML is parsed with a safe loader that rejects duplicate keys, then validated
+against the strict schema.
 
-Product inspection never recursively discovers result roots. Inspection uses
-the bundle contract by default and requires an explicit execution-source mode.
-Derived output is rejected if it would land at or below an inspected result
-root. Inspection records contain no source path and do not execute, import, or
-fetch anything named by the inspected object.
+Result inspection does not recursively search for result directories. It treats
+the supplied directory as a result bundle unless execution-source mode is selected
+explicitly. It rejects derived output paths at or inside the inspected directory.
+Inspection records contain no source path, and inspection does not execute, import,
+or fetch anything named in the inspected files.
 
 Search observations use bounded snapshots, incumbent receipts, and quality
 samples. They contain sequences and model inputs, so callers must keep private

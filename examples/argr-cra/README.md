@@ -1,6 +1,6 @@
 # ArgR and Cra
 
-Design 25-base DNA with matches to the *Escherichia coli* transcription factors
+Design 25-base DNA with matches to motif models for the *Escherichia coli* transcription factors
 ArgR and Cra. Their profiles span 25 and 14 positions, so matches must overlap
 within this length. The [top-level example](../../README.md#try-a-design)
 follows design, inspection, collection selection, and sequence expansion at the
@@ -39,5 +39,4 @@ Once cached, this preparation step also works offline.
 To prepare and check the inputs from a source checkout, run `prepare_inputs.py`
 and `verify_inputs.py`. Use `render_previews.py` to generate the images.
 
-The download writes the source and prepared matrices to your local input folder.
 Use a new `--out` directory when rerunning preparation.

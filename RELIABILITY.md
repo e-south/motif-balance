@@ -33,27 +33,28 @@ snapshot, quality-sample, base, and byte limits without changing search decision
 
 ## Artifact integrity
 
-The manifest binds normalized relative paths, byte counts, and SHA-256 digests.
+The manifest binds each file in the bundle to its normalized relative path, byte count, and SHA-256 digest.
 Verification rejects missing, changed, unlisted, symlinked, unsafe, or schema-
 invalid members. It parses one descriptor-bound, bounded byte snapshot and replays
 scores and selected sites. [Security](SECURITY.md) details untrusted-input handling.
 
-Publication verifies a sibling temporary directory, uses a no-replace atomic
-rename, then performs a complete semantic reread from the published destination.
-A failed post-publication check is not accepted as a result. Its destination is
-left for explicit inspection: concurrent same-user substitution makes automatic
-cleanup of that pathname unsafe. Existing output paths are never merged,
+When saving a result, Motif Balance verifies a sibling temporary directory,
+uses an atomic rename that cannot replace an existing destination, then performs
+a complete semantic check of the files in the saved output directory.
+If the final check fails, Motif Balance rejects the result and leaves the output
+directory in place for inspection. Another process with the same user permissions
+could replace the directory, making automatic deletion unsafe. Existing output paths are never merged,
 replaced, or repaired. Verify results again when consuming them; integrity checks
 are not access controls against later tampering.
 
-Manifests have a 64 MiB transport ceiling. Model and specification inputs have
-1 MB limits. Admission estimates manifest size before search, and publication
-independently checks actual serialized bytes. Byte bounds do not replace schema,
+Manifests have a 64 MiB limit. Model and specification inputs have
+1 MB limits. Before the run, Motif Balance estimates the manifest size. When saving results,
+it independently checks the serialized byte count. Byte bounds do not replace schema,
 row-count, or score checks.
 
 ## Inspection and failures
 
-Inspection accepts one verified result. It keeps derived text, JSON, SVG, and
+Inspection checks one saved result and reports its verification status. It keeps derived text, JSON, SVG, and
 HTML outside the canonical bundle. Rendered candidates, sites, motifs, and
 checkpoints are bounded while their displayed and total counts remain explicit.
 Exact distance summaries report `not_computed_limit` when their work limit would

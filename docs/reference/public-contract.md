@@ -1,8 +1,5 @@
 # API, commands, and saved formats
 
-Start with the [Python tutorial](../python-api.md) for runnable examples or the
-[README](../../README.md#try-a-design) for the command-line workflow.
-
 ## Python
 
 The top-level interface exports `MotifModel`, `MotifSpecification`, `DesignSpec`,
@@ -12,7 +9,7 @@ The top-level interface exports `MotifModel`, `MotifSpecification`, `DesignSpec`
   and portfolio separation do not affect its score. Model, length, strand, and
   scoring validation still apply.
 - `design(spec)` returns exactly `spec.count` ranked candidates or raises a typed
-  error. `Portfolio.write(path)` publishes a new, verified result bundle.
+  error. `Portfolio.write(path)` writes a new, verified result bundle.
 - `design(spec, method=...)` accepts `annealed` (default), `greedy`, `random`, or
   `exhaustive`. Exact enumeration requires a budget covering the complete space.
   `initialization="independent"` selects eight independent starts instead of the
@@ -69,8 +66,9 @@ producer revision. See [conversion](motif-conversion.md) and
 
 A result bundle contains `design.json`, `motifs.json`, `candidates.tsv`,
 `matches.tsv`, `manifest.json`, and derived `candidates.fasta`. Its manifest binds
-every member by path, size, and SHA-256, including the best observed evaluation
-when distance constraints exclude it from the selected portfolio. Verification
+each file in the bundle by path, size, and SHA-256. The manifest also records
+the best observed evaluation when distance constraints exclude it from the
+selected portfolio. Verification
 replays stored scores and sites without rerunning search. Text and graphical
 reviews remain regenerable outputs outside that bundle.
 
@@ -92,5 +90,5 @@ The degenerate-library reader accepts explicit `variant-library/v2` and
 explains how each version counts evaluations.
 
 [Result integrity](../../RELIABILITY.md) defines deterministic encoding,
-publication, and verification. Model scores and verified files establish a
+file writing, and verification. Model scores and verified files establish a
 computational result; biological interpretation requires experimental evidence.

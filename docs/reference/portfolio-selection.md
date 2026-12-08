@@ -81,7 +81,7 @@ Threshold comparison allows an absolute numerical tolerance of `1e-12`;
 quality ordering itself uses the recorded floating-point scores.
 
 Changes outside both footprints cannot alone satisfy a positive footprint
-threshold. This rule is deliberately different from architecture ranking's
+threshold. This rule differs from architecture ranking's
 whole-sequence-first orientation choice. It is a separation function, not a
 proven metric or a measure of functional diversity. `hamming` instead compares
 the full fixed-length sequences under the same declared orientation policy.
@@ -146,6 +146,3 @@ classes, pairwise distances, lowest balance, and selection status.
 Save the original pool and request. Call
 `verify_portfolio_selection(result, pool)` to rescore its sequences and repeat
 selection, including the check for optimality within that pool.
-
-To draw a selected sequence and its motif matches, use
-[supplied-candidate inspection](result-inspection.md#inspect-a-supplied-candidate).

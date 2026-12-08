@@ -2,11 +2,11 @@
 
 A design request specifies which motifs to seek or avoid, how much DNA is
 available and how many sequences to return. Store it as YAML or JSON, or construct
-a `DesignSpec` in Python. The current file schema is `design-spec/v3`.
+a `DesignSpec` in Python. The file schema is `design-spec/v3`.
 
 | Field | Type | Required | Meaning |
 | --- | --- | --- | --- |
-| `schema_version` | `design-spec/v3` | yes in serialized input | Selects the directional scoring contract without inference. Direct Python construction defaults to v3. |
+| `schema_version` | `design-spec/v3` | yes in serialized input | Selects the directional scoring contract. Direct Python construction defaults to v3. |
 | `specifications` | nonempty list | yes | Each row contains one inline or contained relative motif and a `seek` or `avoid` direction. Motif IDs must be unique. |
 | `length` | integer, 1–10,000 | yes | Exact candidate length in bases. |
 | `count` | integer, 1–100,000 | yes | Exact number of distinct candidates to return. |

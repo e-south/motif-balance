@@ -11,8 +11,8 @@ uv run motif-balance score design.yaml TGCATAATTATGCAGAAGCGATTCA \
   --format json --out score.json
 ```
 
-The Python verb accepts an already constructed `DesignSpec`. Start with the
-[complete Python tutorial](python-api.md) if you do not have one yet:
+The Python function accepts an already constructed `DesignSpec`. Start with the
+[Python tutorial](python-api.md) if you do not have one yet:
 
 ```python
 # Import the models and operations used in this example.

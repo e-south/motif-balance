@@ -171,6 +171,3 @@ Save observations separately from the design results. Limit file reads to
 64 MiB before passing bytes to the reader. A plot can show the recorded
 observations at their actual evaluation counts. The search may have proposed
 other sequences or improved the score between those counts.
-
-For ordinary result interpretation, return to [methods](../methods.md) and
-[the public contract](public-contract.md).

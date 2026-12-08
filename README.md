@@ -5,14 +5,16 @@
 [![Python](https://img.shields.io/pypi/pyversions/motif-balance)](https://github.com/e-south/motif-balance/blob/main/pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/e-south/motif-balance/blob/main/LICENSE)
 
-Supply motif models and a DNA length. Motif Balance searches for sequences that
+Motif Balance searches for DNA sequences that
 strengthen the weakest desired match while optionally limiting unwanted matches.
 Inspect the motif sites, collect different arrangements, and expand each layout
 into sequence alternatives.
 
-[Documentation](https://github.com/e-south/motif-balance/blob/main/docs/README.md) ·
-[Supply motifs](https://github.com/e-south/motif-balance/blob/main/docs/motif-models.md) ·
-[Python API](https://github.com/e-south/motif-balance/blob/main/docs/python-api.md)
+<p align="center">
+  <a href="https://github.com/e-south/motif-balance/blob/main/docs/README.md">Documentation</a> ·
+  <a href="https://github.com/e-south/motif-balance/blob/main/docs/motif-models.md">Motif models</a> ·
+  <a href="https://github.com/e-south/motif-balance/blob/main/docs/python-api.md">Python tutorial</a>
+</p>
 
 ## Try a design
 
@@ -35,9 +37,9 @@ uv run motif-balance example argr-cra --out argr-cra
 cd argr-cra
 ```
 
-`inputs/motifs/` contains the models, `SOURCE.json` records their origin, and
-`design.yaml` sets the request. The download is cached for reuse.
-[Preparation details](https://github.com/e-south/motif-balance/blob/main/examples/argr-cra/README.md).
+The example directory contains the motif profiles in `inputs/motifs/`,
+their source information in `SOURCE.json`, and the search settings in
+`design.yaml`.
 
 To see a model, start Python with `uv run python` and enter:
 
@@ -93,7 +95,7 @@ uv run motif-balance inspect collection.json --format png --out arrangements.png
 The first arrangement is the same duplex shown above, viewed from the opposite
 strand. Reversing the whole duplex does not create a different arrangement.
 Selection reports a shortfall if the retained pool cannot supply the requested
-count. [Arrangement definitions](https://github.com/e-south/motif-balance/blob/main/docs/choose-alternatives.md).
+count.
 
 ### 4. Expand each arrangement into sequence alternatives
 
@@ -107,13 +109,12 @@ Each arrangement returns **256 sequences** at the default output limit.
 `expanded/` contains FASTA sequences and per-motif score tables for each layout.
 Other designs can yield fewer alternatives. See [sequence expansion](https://github.com/e-south/motif-balance/blob/main/docs/expand-sequences.md)
 to change the limits or inspect the checks.
-
-Use new output names when repeating a step. The [Python tutorial](https://github.com/e-south/motif-balance/blob/main/docs/python-api.md)
-uses these same models throughout.
+When rerunning a command, choose a different output path because existing
+files and directories are never overwritten.
 
 ## Design with more motifs
 
-The same request can include more models. Prepare the twelve-model example,
+Prepare the twelve-model example,
 then use the ordinary design command:
 
 ```bash
@@ -129,12 +130,3 @@ Gray windows show recorded search candidates; colored windows show the best
 sequence so far.
 
 ![Recorded improvements in the twelve-model search](https://raw.githubusercontent.com/e-south/motif-balance/a8d838d2258eef61e32f731fcef1d9f2f4d4e2a3/examples/twelve-motifs/playback.gif)
-
-[Repeat the example search](https://github.com/e-south/motif-balance/blob/main/examples/twelve-motifs/README.md#replay-the-recorded-search)
-to check its inputs, best sequence, and balance. Use the editable request above
-for a new design.
-
-Python 3.12–3.14 · Linux and macOS · [MIT license](https://github.com/e-south/motif-balance/blob/main/LICENSE) · [Contributing](https://github.com/e-south/motif-balance/blob/main/CONTRIBUTING.md)
-
-For study data, reproduction, and citation, use the
-[Motif Balance Study](https://gitlab.com/dunloplab/motif-balance-study).

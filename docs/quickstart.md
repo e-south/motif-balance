@@ -1,8 +1,7 @@
 # Check and adapt a design
 
 Start with the [README installation and input preparation](../README.md#1-install-and-prepare-the-profiles)
-to obtain the ArgR/Cra profiles and `design.yaml`. Use that request to check
-inputs, export figures, and compare search methods. For Python, use the
+to obtain the ArgR/Cra profiles and `design.yaml`. For Python, see the
 [Python tutorial](python-api.md).
 
 ## 1. Check the inputs and run the search

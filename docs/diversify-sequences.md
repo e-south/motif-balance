@@ -17,8 +17,7 @@ A missing arrangement remains missing. If a parent fails the requested quality
 rule, the operation reports its rank and stops before constructing any library.
 
 To expand just one representative, omit `--all` or choose `--candidate 2`.
-The single-library directory contains `library.json`, `variants.fasta`,
-`scores.tsv`, and `substitutions.svg`. You can also select a candidate from a
+You can also select a candidate from a
 saved design directory or supply external concrete DNA with its design request.
 
 ```python
@@ -96,8 +95,8 @@ uv run motif-balance diversify result --candidate 1 --out variants.fasta
 
 Replace `ACGT` with your DNA of the request's exact length. A filename ending in
 `.json`, `.fasta` or `.fa`, `.tsv`, `.svg`, or `.txt` selects that export. An output
-path without a suffix creates a directory with all four exports, calculating the
-library once. Use `--format all` for a directory whose name contains a dot.
+path without a suffix creates a directory containing `library.json`, `variants.fasta`,
+`scores.tsv`, and `substitutions.svg`, calculating the library once. Use `--format all` for a directory whose name contains a dot.
 CLI `--editable-mask` accepts one `0` or `1` per position. Existing files and
 directories are never overwritten, and exports must remain outside a saved design.
 Unsupported export options and nonbinary masks are rejected before loading or
@@ -144,7 +143,7 @@ from motif_balance.variants import load_library
 library = load_library(Path("library.json").read_bytes())
 ```
 
-Use `load_library` to read a saved library. It rejects duplicate keys and inputs above
+`load_library` rejects duplicate keys and inputs above
 64 MB, then reruns the bounded diversification operation. Scores, selected sites,
 allowed bases, substitution decisions, evaluation counts, rejection counts, and
 stopping reason must agree. Numerical comparisons allow only `1e-12` absolute

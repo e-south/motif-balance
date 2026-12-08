@@ -1,8 +1,7 @@
 # Design contracts
 
 Changing search effort or presentation must not change the score assigned to a
-fixed DNA sequence. These invariants govern implementation changes; the linked
-references own formulas, parameters, and file formats.
+fixed DNA sequence.
 
 ## Models and scoring
 

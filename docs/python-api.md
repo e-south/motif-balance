@@ -146,17 +146,11 @@ file's directory. The [input reference](design-spec.md) lists the fields.
 `design` returns the requested count or raises a typed error; it does not return
 a partial successful portfolio. `score` rejects wrong-length or ambiguous DNA
 with `motif_balance.errors.InvalidSequence`. Invalid model/request construction
-raises `pydantic.ValidationError`. Invalid publication raises
+raises `pydantic.ValidationError`. An invalid result write raises
 `motif_balance.errors.ArtifactError`.
 
 Choose new output names before repeating the example: neither `Portfolio.write`
 nor the exclusive SVG write replaces an existing destination. In Python, search
-and publication are separate operations; a later write failure leaves the
+and writing are separate operations; a later write failure leaves the
 computed portfolio in memory, so it can be written to a different destination
 without another search.
-
-Next: [assess a pair before searching](pair-assessment.md),
-[choose architectures from a verified design](choose-alternatives.md#continue-from-a-saved-design),
-[score an existing sequence](score-sequences.md),
-[inspect a result](reference/result-inspection.md), or use the
-[API reference](reference/public-contract.md) for advanced integration.

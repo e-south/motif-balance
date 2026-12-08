@@ -43,9 +43,8 @@ for rank, member in enumerate(collection.members, 1):
     print(f"Arrangement {rank}: balance {member.evaluation.balance_score:.3f}")
 ```
 
-The saved search retained 256 sequences. Ranking groups their selected motif
-sites and orders the representatives by balance. A shortfall describes that pool,
-not every arrangement possible at this DNA length.
+The saved search retained 256 sequences. A shortfall describes the retained
+pool, not every arrangement possible at this DNA length.
 
 ## Choose what counts as a different arrangement
 
@@ -110,6 +109,8 @@ parent must meet the floor. Expansion cannot supply a missing arrangement.
 Arrangement grouping does not enforce nucleotide separation. For a fixed-size
 set with an explicit distance requirement, use [portfolio selection](reference/portfolio-selection.md)
 on the full retained pool. Both operations require a design without positive
-`min_distance`. Verified loading checks file digests and stored scores. If you
+`min_distance`.
+
+Verified loading checks file digests and stored scores. If you
 kept the producer's bundle identity, pass `expected_bundle_id` to verify that
 identity as well.

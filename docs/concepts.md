@@ -35,7 +35,7 @@ Avoidance is a trade-off in this objective, not an enforced maximum score.
 
 Search changes nucleotide identities while keeping sequence length fixed.
 Every new candidate is rescanned, so the strongest matches can change their
-positions, strands and overlap. The matching boxes are annotations of the
+positions, strands and overlap. The boxes in the result figures are annotations of the
 sequence, not independent objects moved by the optimizer.
 
 The default search explores several starting sequences using annealed local
@@ -49,8 +49,7 @@ every evaluated candidate, including proposals not adopted for further search.
 A design returns the requested number of ranked sequences, optionally subject
 to a minimum sequence difference. To select distinct arrangements instead, use
 [collections](choose-alternatives.md), which groups the selected motif matches
-by order, orientation and interval relationships. These are different ways to
-choose candidates for experimental comparison.
+by order, orientation and interval relationships.
 
 Read [interpretation](interpreting-results.md) for result fields and the
 biological scope of the scores.

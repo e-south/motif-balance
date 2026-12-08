@@ -22,7 +22,7 @@ then the plus strand. Reverse-strand matches are evaluated in their own 5′→3
 orientation and recorded in the original sequence's coordinates.
 
 To express each motif's match on its own available score range, sum the minimum
-weight in each motif column to obtain `minimum_llr`; sum the column maxima to
+weight in each motif position to obtain `minimum_llr`; sum the position maxima to
 obtain `maximum_llr`. Scale the selected match by:
 
 ```text
@@ -60,7 +60,7 @@ dispersed replacements and motif-guided interval overwrites. Every proposal
 preserves length and is rescanned. Proposals can focus near the currently
 limiting match. A smooth approximation to the minimum guides exploration;
 a separate inverse-temperature schedule progressively reduces acceptance of
-worsening moves. Neither quantity replaces the public balance score.
+worsening moves. Neither quantity replaces the reported balance score.
 The versioned move and acceptance rules are implemented in
 [search policy](../src/motif_balance/search/policy.py) and
 [proposal generation](../src/motif_balance/search/moves.py).
@@ -98,10 +98,10 @@ substitute this operation. Equal evaluation counts match the number of complete
 candidate scores, not elapsed time: score cost also depends on length, motif
 widths, motif count and strand policy.
 
-## Budget, retention, and interpretation
+## Budget, retention, and selection
 
 Single-output searches retain at most 256 full unique evaluations: the exact
-highest-scoring candidates under the existing score and lexical ordering.
+highest-scoring candidates under the score and lexical ordering.
 Complete sequence identities and first-discovery indices remain in memory for
 exact uniqueness accounting and passive observations. Discarded match records
 do not affect search decisions, its RNG stream, selected winner or elite set.
@@ -117,11 +117,13 @@ Selection orders immutable evaluations by descending balance and lexical
 sequence order. With a distance requirement, it searches for an exact-size set
 meeting that constraint. It never relaxes the requested count or distance.
 A bounded selection limit is reported separately from demonstrated infeasibility.
-See [design inputs](design-spec.md) and [portfolio selection](reference/portfolio-selection.md).
+
+## Saved results
 
 The result folder contains the request, motif models, selected sequences, match
 scores, and run summary. Choose a new output folder for each run. Use
 `motif-balance inspect` to recalculate and check scores in a saved result.
+
 A search with a fixed evaluation budget reports the best sequence it found.
 Scoring every possible sequence establishes the optimum for those inputs.
 Comparisons across models or conditions require controls and repeated runs.

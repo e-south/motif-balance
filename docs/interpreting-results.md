@@ -1,15 +1,14 @@
 # Interpret scores and returned sequences
 
-Verify a result with `motif-balance inspect`. The saved files answer different
-questions:
+Verify a result with `motif-balance inspect`.
 
-| File | Question |
+| Saved file | Contents |
 | --- | --- |
-| `design.json` | What DNA length, motifs, roles, and search settings were requested? |
-| `motifs.json` | Which probability matrices and backgrounds defined the scores? |
-| `candidates.tsv` | Which sequences were selected, and how were they ranked? |
-| `matches.tsv` | Which position and strand supplied each motif's strongest match? |
-| `manifest.json` | Which method, checkpoints, completion state, and file identities belong to this result? |
+| `design.json` | Requested DNA length, motifs, roles, and search settings |
+| `motifs.json` | Probability matrices and backgrounds used for the scores |
+| `candidates.tsv` | Selected sequences and their ranks |
+| `matches.tsv` | Position and strand of each motif's strongest match |
+| `manifest.json` | Recorded method and checkpoints, completion status, and file inventory |
 
 ## Find the limiting requirement
 

@@ -1,7 +1,6 @@
 # Supply motif models
 
-Start with transcription-factor motif profiles or other DNA preference models
-appropriate to your question. Motif Balance accepts position probabilities
+Motif Balance accepts position probabilities
 and an explicit background distribution. It converts these to log-odds weights
 when scoring.
 
@@ -34,7 +33,7 @@ Position         A         C         G         T
       14     0.823    0.0227    0.0955    0.0591
 ```
 
-Rows follow motif positions; columns follow A, C, G, T. At this first position,
+Rows follow motif positions; columns follow A, C, G, T. At the first position,
 the prepared model favors G. Models up to eight positions show every row; wider
 models show the first three and last two. Display rounding leaves the model
 unchanged. Use `cra.model_dump_json(indent=2)` to see the source details and
@@ -81,8 +80,8 @@ Replace the filename and identifier with your source. This reader expects an
 A/C/G/T probability matrix and declared background frequencies. It does not
 run MEME or apply smoothing. If the source contains zero probabilities, prepare
 positive probabilities explicitly and retain the conversion record rather than
-silently replacing zero values. Probability matrices have no known sample size;
-their smoothing parameters are distinct from count pseudocounts.
+silently replacing zero values. A probability matrix does not, by itself, specify the sample size.
+Its smoothing parameters are distinct from count pseudocounts.
 
 ## Write a motif model
 
@@ -98,8 +97,7 @@ probabilities:
 background: [0.25, 0.25, 0.25, 0.25]
 ```
 
-This two-position example explains the format. Use experimentally derived
-profiles for your own design question. All entries and background probabilities
+All entries and background probabilities
 must be finite and positive, and each row and the background must sum to one.
 Unknown fields, malformed matrices and unsupported versions are rejected.
 
