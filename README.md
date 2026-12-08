@@ -37,7 +37,7 @@ cd argr-cra
 
 The example directory contains the motif profiles in `inputs/motifs/`,
 their source information in `SOURCE.json`, and the search settings in
-`design.yaml`. [Source and preparation](https://github.com/e-south/motif-balance/blob/main/examples/argr-cra/README.md).
+`design.yaml`.
 
 To see a model, start Python with `uv run python` and enter:
 
@@ -93,7 +93,7 @@ uv run motif-balance inspect collection.json --format png --out arrangements.png
 The first arrangement is the same duplex shown above, viewed from the opposite
 strand. Reversing the whole duplex does not create a different arrangement.
 Selection reports a shortfall if the retained pool cannot supply the requested
-count. [Arrangement definitions](https://github.com/e-south/motif-balance/blob/main/docs/choose-alternatives.md).
+count.
 
 ### 4. Expand each arrangement into sequence alternatives
 
@@ -128,11 +128,3 @@ Gray windows show recorded search candidates; colored windows show the best
 sequence so far.
 
 ![Recorded improvements in the twelve-model search](https://raw.githubusercontent.com/e-south/motif-balance/a8d838d2258eef61e32f731fcef1d9f2f4d4e2a3/examples/twelve-motifs/playback.gif)
-
-[Repeat the example search](https://github.com/e-south/motif-balance/blob/main/examples/twelve-motifs/README.md#replay-the-recorded-search)
-to check its inputs, best sequence, and balance.
-
-Python 3.12–3.14 · Linux and macOS · [MIT license](https://github.com/e-south/motif-balance/blob/main/LICENSE) · [Contributing](https://github.com/e-south/motif-balance/blob/main/CONTRIBUTING.md)
-
-[Motif Balance Study](https://gitlab.com/dunloplab/motif-balance-study) provides
-the study data, analysis code, and citation information.
