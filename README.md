@@ -107,8 +107,8 @@ Each arrangement returns **256 sequences** at the default output limit.
 `expanded/` contains FASTA sequences and per-motif score tables for each layout.
 Other designs can yield fewer alternatives. See [sequence expansion](https://github.com/e-south/motif-balance/blob/main/docs/expand-sequences.md)
 to change the limits or inspect the checks.
-
-Use new output names when repeating a step.
+When rerunning a command, choose a different output path because existing
+files and directories are never overwritten.
 
 ## Design with more motifs
 
