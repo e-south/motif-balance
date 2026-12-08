@@ -186,9 +186,10 @@ The search view is available for results with recorded evaluation counts.
 
 A bundle checked against its own manifest is `self_consistent`. Supplying an
 independently trusted `--expected-bundle-id` makes it
-`externally_verified`. Execution inspection requires `--source execution`; it
-is `readable_untrusted` without an independently recorded workspace ID, report
-checksum, wheel checksum, and source commit, and `externally_verified` with all four.
+`externally_verified`. Execution inspection requires `--source execution`.
+The inspection status is `externally_verified` with all four independently recorded
+values (workspace ID, report checksum, wheel checksum, and source commit);
+otherwise it is `readable_untrusted`.
 
 Exact distance review stops at the declared base-comparison limit. Large
 tables and figures report exact displayed and total counts rather than silently

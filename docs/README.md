@@ -1,6 +1,6 @@
 # Motif Balance documentation
 
-[README introduction and example](../README.md#try-a-design)
+[README example](../README.md#try-a-design)
 
 ## Guides
 

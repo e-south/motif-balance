@@ -20,11 +20,11 @@ once with `O_NOFOLLOW`, checks inode and size before and after the bounded read,
 and parses only that immutable byte snapshot. YAML uses safe duplicate-key
 rejection followed by strict schema validation.
 
-Result inspection does not recursively search for result directories. Inspection uses
-the bundle contract by default and requires an explicit execution-source mode.
-Derived output is rejected if it would land at or below an inspected result
-root. Inspection records contain no source path and do not execute, import, or
-fetch anything named by the inspected object.
+Result inspection does not recursively search for result directories. It treats
+the supplied directory as a result bundle unless execution-source mode is selected
+explicitly. It rejects derived output paths at or inside the inspected directory.
+Inspection records contain no source path, and inspection does not execute, import,
+or fetch anything named in the inspected files.
 
 Search observations use bounded snapshots, incumbent receipts, and quality
 samples. They contain sequences and model inputs, so callers must keep private

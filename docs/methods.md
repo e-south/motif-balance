@@ -119,7 +119,7 @@ meeting that constraint. It never relaxes the requested count or distance.
 A bounded selection limit is reported separately from demonstrated infeasibility.
 See [design inputs](design-spec.md) and [portfolio selection](reference/portfolio-selection.md).
 
-## Saved result files
+## Saved results
 
 The result folder contains the request, motif models, selected sequences, match
 scores, and run summary. Choose a new output folder for each run. Use

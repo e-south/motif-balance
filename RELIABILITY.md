@@ -41,9 +41,9 @@ scores and selected sites. [Security](SECURITY.md) details untrusted-input handl
 When saving a result, Motif Balance verifies a sibling temporary directory,
 uses an atomic rename that cannot replace an existing destination, then performs
 a complete semantic check of the files in the saved output directory.
-A failed final check is not accepted as a result. The output directory is
-left for explicit inspection: concurrent same-user substitution makes automatic
-cleanup of that pathname unsafe. Existing output paths are never merged,
+If the final check fails, Motif Balance rejects the result and leaves the output
+directory in place for inspection. Another process with the same user permissions
+could replace the directory, making automatic deletion unsafe. Existing output paths are never merged,
 replaced, or repaired. Verify results again when consuming them; integrity checks
 are not access controls against later tampering.
 

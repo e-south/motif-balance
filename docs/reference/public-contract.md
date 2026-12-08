@@ -66,8 +66,9 @@ producer revision. See [conversion](motif-conversion.md) and
 
 A result bundle contains `design.json`, `motifs.json`, `candidates.tsv`,
 `matches.tsv`, `manifest.json`, and derived `candidates.fasta`. Its manifest binds
-each file in the bundle by path, size, and SHA-256, including the best observed evaluation
-when distance constraints exclude it from the selected portfolio. Verification
+each file in the bundle by path, size, and SHA-256. The manifest also records
+the best observed evaluation when distance constraints exclude it from the
+selected portfolio. Verification
 replays stored scores and sites without rerunning search. Text and graphical
 reviews remain regenerable outputs outside that bundle.
 
