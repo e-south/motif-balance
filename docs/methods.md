@@ -22,7 +22,7 @@ then the plus strand. Reverse-strand matches are evaluated in their own 5′→3
 orientation and recorded in the original sequence's coordinates.
 
 To express each motif's match on its own available score range, sum the minimum
-weight in each motif column to obtain `minimum_llr`; sum the column maxima to
+weight in each motif position to obtain `minimum_llr`; sum the position maxima to
 obtain `maximum_llr`. Scale the selected match by:
 
 ```text
@@ -60,7 +60,7 @@ dispersed replacements and motif-guided interval overwrites. Every proposal
 preserves length and is rescanned. Proposals can focus near the currently
 limiting match. A smooth approximation to the minimum guides exploration;
 a separate inverse-temperature schedule progressively reduces acceptance of
-worsening moves. Neither quantity replaces the public balance score.
+worsening moves. Neither quantity replaces the reported balance score.
 The versioned move and acceptance rules are implemented in
 [search policy](../src/motif_balance/search/policy.py) and
 [proposal generation](../src/motif_balance/search/moves.py).
@@ -118,6 +118,8 @@ sequence order. With a distance requirement, it searches for an exact-size set
 meeting that constraint. It never relaxes the requested count or distance.
 A bounded selection limit is reported separately from demonstrated infeasibility.
 See [design inputs](design-spec.md) and [portfolio selection](reference/portfolio-selection.md).
+
+## Saved result files
 
 The result folder contains the request, motif models, selected sequences, match
 scores, and run summary. Choose a new output folder for each run. Use

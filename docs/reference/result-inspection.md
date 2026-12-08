@@ -35,12 +35,15 @@ motif-balance inspect result/ --format html --out result-review.html
 ```
 
 HTML, SVG, and PNG require a new output path outside the inspected result.
-The exported files are self-contained and use neither scripts nor remote resources. All labels, sequence
-letters, and numeric text use Arial. Information-logo letters use outlined
+The exported files are self-contained and use neither scripts nor remote resources.
+
+All labels, sequence letters, and numeric text use Arial. Information-logo letters use outlined
 Arial Bold letterforms with exact information heights, independent of installed
 fonts. Labels and sequence letters remain text; Arial must be installed on the
 export host, and publication PDFs should embed it rather than substitute a
-different family. The SVG includes its dimensions and `viewBox`. Named groups
+different family.
+
+The SVG includes its dimensions and `viewBox`. Named groups
 let you select parts of the figure in a drawing program.
 
 To record which checked result, candidate, and scores an SVG shows, add

@@ -96,7 +96,7 @@ uv run motif-balance diversify result --candidate 1 --out variants.fasta
 
 Replace `ACGT` with your DNA of the request's exact length. A filename ending in
 `.json`, `.fasta` or `.fa`, `.tsv`, `.svg`, or `.txt` selects that export. An output
-path without a suffix creates a directory with all four exports, calculating the
+path without a suffix creates a directory with the four files listed above, calculating the
 library once. Use `--format all` for a directory whose name contains a dot.
 CLI `--editable-mask` accepts one `0` or `1` per position. Existing files and
 directories are never overwritten, and exports must remain outside a saved design.

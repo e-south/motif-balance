@@ -33,7 +33,7 @@ snapshot, quality-sample, base, and byte limits without changing search decision
 
 ## Artifact integrity
 
-The manifest records normalized relative paths, byte counts, and SHA-256 digests.
+The manifest binds each file in the bundle to its normalized relative path, byte count, and SHA-256 digest.
 Verification rejects missing, changed, unlisted, symlinked, unsafe, or schema-
 invalid members. It parses one descriptor-bound, bounded byte snapshot and replays
 scores and selected sites. [Security](SECURITY.md) details untrusted-input handling.

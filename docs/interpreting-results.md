@@ -2,7 +2,7 @@
 
 Verify a result with `motif-balance inspect`.
 
-| File | Question |
+| Saved file | Question |
 | --- | --- |
 | `design.json` | What DNA length, motifs, roles, and search settings were requested? |
 | `motifs.json` | Which probability matrices and backgrounds defined the scores? |
