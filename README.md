@@ -12,7 +12,7 @@ into sequence alternatives.
 
 [Documentation](https://github.com/e-south/motif-balance/blob/main/docs/README.md) ·
 [Motif models](https://github.com/e-south/motif-balance/blob/main/docs/motif-models.md) ·
-[Python API](https://github.com/e-south/motif-balance/blob/main/docs/python-api.md)
+[Python tutorial](https://github.com/e-south/motif-balance/blob/main/docs/python-api.md)
 
 ## Try a design
 
@@ -134,5 +134,5 @@ to check its inputs, best sequence, and balance.
 
 Python 3.12–3.14 · Linux and macOS · [MIT license](https://github.com/e-south/motif-balance/blob/main/LICENSE) · [Contributing](https://github.com/e-south/motif-balance/blob/main/CONTRIBUTING.md)
 
-For study data, reproduction, and citation, use the
-[Motif Balance Study](https://gitlab.com/dunloplab/motif-balance-study).
+The [Motif Balance Study](https://gitlab.com/dunloplab/motif-balance-study)
+accompanies the manuscript with study data, analysis code, and citation information.

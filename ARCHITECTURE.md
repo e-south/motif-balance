@@ -29,9 +29,9 @@ when adding a responsibility.
 
 ## Integration boundary
 
-Broader data
-acquisition, study design, comparisons across runs, and manuscript composition
-belong to consuming projects. Exchange released software and result artifacts
-rather than importing another checkout.
+Projects that use Motif Balance are responsible for broader data acquisition,
+study design, comparisons across runs, and manuscript composition. Exchange
+released software and result files rather than import code from another repository
+checkout.
 
 [Design contracts](DESIGN.md) · [Reliability](RELIABILITY.md) · [Contributing](CONTRIBUTING.md)

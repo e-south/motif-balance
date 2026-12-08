@@ -124,6 +124,7 @@ See [design inputs](design-spec.md) and [portfolio selection](reference/portfoli
 The result folder contains the request, motif models, selected sequences, match
 scores, and run summary. Choose a new output folder for each run. Use
 `motif-balance inspect` to recalculate and check scores in a saved result.
+
 A search with a fixed evaluation budget reports the best sequence it found.
 Scoring every possible sequence establishes the optimum for those inputs.
 Comparisons across models or conditions require controls and repeated runs.

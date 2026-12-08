@@ -38,8 +38,9 @@ Verification rejects missing, changed, unlisted, symlinked, unsafe, or schema-
 invalid members. It parses one descriptor-bound, bounded byte snapshot and replays
 scores and selected sites. [Security](SECURITY.md) details untrusted-input handling.
 
-Saving a result verifies a sibling temporary directory, uses a no-replace atomic
-rename, then performs a complete semantic reread from the saved output directory.
+When saving a result, Motif Balance verifies a sibling temporary directory,
+uses an atomic rename that cannot replace an existing destination, then performs
+a complete semantic check of the files in the saved output directory.
 A failed final check is not accepted as a result. The output directory is
 left for explicit inspection: concurrent same-user substitution makes automatic
 cleanup of that pathname unsafe. Existing output paths are never merged,
@@ -47,8 +48,8 @@ replaced, or repaired. Verify results again when consuming them; integrity check
 are not access controls against later tampering.
 
 Manifests have a 64 MiB transport ceiling. Model and specification inputs have
-1 MB limits. Admission estimates manifest size before search. Saving checks the actual
-serialized bytes independently. Byte bounds do not replace schema,
+1 MB limits. Before the run, Motif Balance estimates the manifest size. When saving results,
+it independently checks the serialized byte count. Byte bounds do not replace schema,
 row-count, or score checks.
 
 ## Inspection and failures

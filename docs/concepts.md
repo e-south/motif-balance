@@ -35,7 +35,7 @@ Avoidance is a trade-off in this objective, not an enforced maximum score.
 
 Search changes nucleotide identities while keeping sequence length fixed.
 Every new candidate is rescanned, so the strongest matches can change their
-positions, strands and overlap. The matching boxes are annotations of the
+positions, strands and overlap. The boxes in the result figures are annotations of the
 sequence, not independent objects moved by the optimizer.
 
 The default search explores several starting sequences using annealed local
