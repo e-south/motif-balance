@@ -134,5 +134,5 @@ to check its inputs, best sequence, and balance.
 
 Python 3.12–3.14 · Linux and macOS · [MIT license](https://github.com/e-south/motif-balance/blob/main/LICENSE) · [Contributing](https://github.com/e-south/motif-balance/blob/main/CONTRIBUTING.md)
 
-The [Motif Balance Study](https://gitlab.com/dunloplab/motif-balance-study)
-accompanies the manuscript with study data, analysis code, and citation information.
+[Motif Balance Study](https://gitlab.com/dunloplab/motif-balance-study) provides
+the study data, analysis code, and citation information.

@@ -54,7 +54,7 @@ row-count, or score checks.
 
 ## Inspection and failures
 
-Inspection accepts one verified result. It keeps derived text, JSON, SVG, and
+Inspection checks one saved result and reports its verification status. It keeps derived text, JSON, SVG, and
 HTML outside the canonical bundle. Rendered candidates, sites, motifs, and
 checkpoints are bounded while their displayed and total counts remain explicit.
 Exact distance summaries report `not_computed_limit` when their work limit would
