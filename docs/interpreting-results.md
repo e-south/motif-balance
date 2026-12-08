@@ -1,7 +1,6 @@
 # Interpret scores and returned sequences
 
-Verify a result with `motif-balance inspect`. The saved files answer different
-questions:
+Verify a result with `motif-balance inspect`.
 
 | File | Question |
 | --- | --- |
@@ -9,7 +8,7 @@ questions:
 | `motifs.json` | Which probability matrices and backgrounds defined the scores? |
 | `candidates.tsv` | Which sequences were selected, and how were they ranked? |
 | `matches.tsv` | Which position and strand supplied each motif's strongest match? |
-| `manifest.json` | Which method, checkpoints, completion state, and file identities belong to this result? |
+| `manifest.json` | What method and checkpoints were recorded, what was the completion status, and which files belong to the result? |
 
 ## Find the limiting requirement
 

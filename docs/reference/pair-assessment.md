@@ -161,6 +161,3 @@ identified motif models before trusting an external assessment. No assessment
 is inserted into a search bundle, and this API performs no writes or network
 access. The CLI uses this same API and scientific contract; text, JSON and SVG are
 presentations of one assessment, not separate calculations.
-
-See how to [design and inspect sequences](../python-api.md) or
-[interpret their scores and arrangements](../interpreting-results.md).

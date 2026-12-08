@@ -172,5 +172,4 @@ Save observations separately from the design results. Limit file reads to
 observations at their actual evaluation counts. The search may have proposed
 other sequences or improved the score between those counts.
 
-For ordinary result interpretation, return to [methods](../methods.md) and
-[the public contract](public-contract.md).
+[Methods](../methods.md) · [API and saved formats](public-contract.md)

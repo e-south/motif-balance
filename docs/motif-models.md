@@ -34,7 +34,7 @@ Position         A         C         G         T
       14     0.823    0.0227    0.0955    0.0591
 ```
 
-Rows follow motif positions; columns follow A, C, G, T. At this first position,
+Rows follow motif positions; columns follow A, C, G, T. At the first position,
 the prepared model favors G. Models up to eight positions show every row; wider
 models show the first three and last two. Display rounding leaves the model
 unchanged. Use `cra.model_dump_json(indent=2)` to see the source details and
@@ -98,8 +98,7 @@ probabilities:
 background: [0.25, 0.25, 0.25, 0.25]
 ```
 
-This two-position example explains the format. Use experimentally derived
-profiles for your own design question. All entries and background probabilities
+All entries and background probabilities
 must be finite and positive, and each row and the background must sum to one.
 Unknown fields, malformed matrices and unsupported versions are rejected.
 

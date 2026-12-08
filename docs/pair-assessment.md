@@ -42,7 +42,7 @@ aligned information logos. Both logos use the top-strand coordinate frame;
 reverse-strand preferences are complemented once. Shaded columns and symbols
 distinguish positive from zero local conflict. These are **model preferences
 before sequence search**, not a designed sequence or selected binding sites.
-There is deliberately no duplex sequence or observed-base coloring in this view.
+The figure shows neither a duplex sequence nor observed-base coloring.
 The score favors less conflict. Logo height shows positional information in bits.
 
 Use one motif per file in YAML or JSON. Each file must follow the
@@ -99,8 +99,7 @@ nonoverlapping arrangement removes this pair's local conflict. For agreement,
 replace the right matrix with the left matrix: the shared AAA preference costs
 nothing. Reversing a motif can also relieve conflict: the reverse complement of a TTT
 preference is AAA. The calculation checks both relative
-strand choices when `strands="both"`; it does not select a convenient alignment
-to label compatible while ignoring the others.
+strand choices when `strands="both"`.
 
 ## Calculation and reference
 

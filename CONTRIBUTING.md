@@ -1,6 +1,6 @@
 # Contributing
 
-Start with the [task documentation](docs/README.md) and [module overview](ARCHITECTURE.md).
+[Documentation](docs/README.md) · [Architecture](ARCHITECTURE.md)
 
 ## Development
 
@@ -21,9 +21,8 @@ Run relevant tests while editing and the full verification command before submit
 Add a regression test for behavior changes. Preserve the [scoring and selection
 contracts](DESIGN.md); describe compatibility changes to scores or schemas explicitly.
 
-Use the module header in existing source files: package name, repository-relative
-path, a short purpose, and author attribution. Apply it to tests and scripts too;
-shell scripts use comment lines below their shebang.
+Source file, test, and script headers include the package name, repository-relative
+path, brief purpose, and author attribution. In shell scripts, use comment lines below the shebang.
 
 ## Pull requests
 

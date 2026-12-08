@@ -43,9 +43,8 @@ for rank, member in enumerate(collection.members, 1):
     print(f"Arrangement {rank}: balance {member.evaluation.balance_score:.3f}")
 ```
 
-The saved search retained 256 sequences. Ranking groups their selected motif
-sites and orders the representatives by balance. A shortfall describes that pool,
-not every arrangement possible at this DNA length.
+The saved search retained 256 sequences. A shortfall describes the retained
+pool, not every arrangement possible at this DNA length.
 
 ## Choose what counts as a different arrangement
 

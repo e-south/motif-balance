@@ -33,22 +33,22 @@ snapshot, quality-sample, base, and byte limits without changing search decision
 
 ## Artifact integrity
 
-The manifest binds normalized relative paths, byte counts, and SHA-256 digests.
+The manifest records normalized relative paths, byte counts, and SHA-256 digests.
 Verification rejects missing, changed, unlisted, symlinked, unsafe, or schema-
 invalid members. It parses one descriptor-bound, bounded byte snapshot and replays
 scores and selected sites. [Security](SECURITY.md) details untrusted-input handling.
 
-Publication verifies a sibling temporary directory, uses a no-replace atomic
-rename, then performs a complete semantic reread from the published destination.
-A failed post-publication check is not accepted as a result. Its destination is
+Saving a result verifies a sibling temporary directory, uses a no-replace atomic
+rename, then performs a complete semantic reread from the saved output directory.
+A failed final check is not accepted as a result. The output directory is
 left for explicit inspection: concurrent same-user substitution makes automatic
 cleanup of that pathname unsafe. Existing output paths are never merged,
 replaced, or repaired. Verify results again when consuming them; integrity checks
 are not access controls against later tampering.
 
 Manifests have a 64 MiB transport ceiling. Model and specification inputs have
-1 MB limits. Admission estimates manifest size before search, and publication
-independently checks actual serialized bytes. Byte bounds do not replace schema,
+1 MB limits. Admission estimates manifest size before search. Saving checks the actual
+serialized bytes independently. Byte bounds do not replace schema,
 row-count, or score checks.
 
 ## Inspection and failures

@@ -34,8 +34,8 @@ motif-balance inspect result/ \
 motif-balance inspect result/ --format html --out result-review.html
 ```
 
-HTML, SVG, and PNG require a new output path outside the inspected result. They are
-script-free, self-contained, and use no remote resource. All labels, sequence
+HTML, SVG, and PNG require a new output path outside the inspected result.
+The exported files are self-contained and use neither scripts nor remote resources. All labels, sequence
 letters, and numeric text use Arial. Information-logo letters use outlined
 Arial Bold letterforms with exact information heights, independent of installed
 fonts. Labels and sequence letters remain text; Arial must be installed on the
@@ -179,7 +179,7 @@ recorded score between those counts. When the plot samples points to fit the dis
 uses unconnected markers and gives both the displayed and recorded counts.
 The search view is available for results with recorded evaluation counts.
 
-## Trust and bounds
+## Verification status and display limits
 
 A bundle checked against its own manifest is `self_consistent`. Supplying an
 independently trusted `--expected-bundle-id` makes it
@@ -192,7 +192,7 @@ tables and figures report exact displayed and total counts rather than silently
 truncating. Wide SVGs retain a readable minimum width and scroll in HTML on a
 narrow screen.
 
-## Boundary
+## Scope of inspection
 
 Inspection explains one result. Comparisons across runs require matching the
 inputs and effort, accounting for failures, and choosing appropriate repetitions

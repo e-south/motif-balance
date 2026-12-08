@@ -4,13 +4,10 @@
 
 Treat every tracked file, test fixture, log, and built artifact as potentially
 public. Do not add private study identifiers, unpublished biological sequences,
-raw datasets, credentials, tokens, machine-local paths, or neighboring-
-repository outputs. Examples may contain synthetic motifs or biological profiles with explicit source
+raw datasets, credentials, tokens, machine-local paths, or neighboring repository outputs. Examples may contain synthetic motifs or biological profiles with explicit source
 identifiers and redistribution terms.
 
-Distribution builds and checks do not publish a package. Publishing permissions
-and release verification are described in the
-[release procedure](docs/reference/prerelease.md).
+Distribution builds and checks do not publish a package.
 
 ## Untrusted inputs and paths
 

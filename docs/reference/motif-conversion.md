@@ -39,5 +39,3 @@ each position. Probability conversion records the chosen prior weight. When
 Motif Balance reads the file, it records the converted file's own checksum and
 filename in `canonical_file_digest` and `canonical_file_name`. The search
 scores sequences against the resulting probabilities.
-
-Return to [motif inputs](../motif-models.md).

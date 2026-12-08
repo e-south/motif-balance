@@ -1,7 +1,6 @@
 # Module responsibilities
 
-Use this map to locate an operation before changing it. The
-[architecture overview](../../ARCHITECTURE.md) explains the dependency direction.
+[Architecture overview](../../ARCHITECTURE.md)
 
 ```text
 errors, constants, and model
@@ -65,8 +64,4 @@ errors, constants, and model
   scoring problem, and interpolates drawings without inventing scores. CLI modules
   translate files and arguments into calls to these operations.
 
-`scripts/check_architecture.py` enforces imports, including relative imports,
-and rejects undeclared first-party modules. Update the map and matching checks
-when introducing a responsibility. [Design contracts](../../DESIGN.md),
-[reliability](../../RELIABILITY.md), and [security](../../SECURITY.md) define the
-scoring, verification, and input-handling requirements.
+[Design contracts](../../DESIGN.md) · [Reliability](../../RELIABILITY.md) · [Security](../../SECURITY.md)

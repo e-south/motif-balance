@@ -81,7 +81,7 @@ Threshold comparison allows an absolute numerical tolerance of `1e-12`;
 quality ordering itself uses the recorded floating-point scores.
 
 Changes outside both footprints cannot alone satisfy a positive footprint
-threshold. This rule is deliberately different from architecture ranking's
+threshold. This rule differs from architecture ranking's
 whole-sequence-first orientation choice. It is a separation function, not a
 proven metric or a measure of functional diversity. `hamming` instead compares
 the full fixed-length sequences under the same declared orientation policy.

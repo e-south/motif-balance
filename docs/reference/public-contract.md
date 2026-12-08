@@ -1,7 +1,6 @@
 # API, commands, and saved formats
 
-Start with the [Python tutorial](../python-api.md) for runnable examples or the
-[README](../../README.md#try-a-design) for the command-line workflow.
+[Python tutorial](../python-api.md) · [README example](../../README.md#try-a-design)
 
 ## Python
 

@@ -49,8 +49,7 @@ every evaluated candidate, including proposals not adopted for further search.
 A design returns the requested number of ranked sequences, optionally subject
 to a minimum sequence difference. To select distinct arrangements instead, use
 [collections](choose-alternatives.md), which groups the selected motif matches
-by order, orientation and interval relationships. These are different ways to
-choose candidates for experimental comparison.
+by order, orientation and interval relationships.
 
 Read [interpretation](interpreting-results.md) for result fields and the
 biological scope of the scores.

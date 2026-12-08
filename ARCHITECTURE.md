@@ -1,8 +1,7 @@
 # Motif Balance architecture
 
-Motif interpretation, scoring, search, selection, and presentation have separate
-owners. The [module map](docs/reference/module-map.md) locates the implementation
-and allowed imports for each responsibility.
+The [module map](docs/reference/module-map.md) identifies module responsibilities
+and permitted imports.
 
 ```text
 DesignSpec → compile → evaluate → search → select → Portfolio → result bundle
@@ -25,17 +24,14 @@ models, or read result directories. [Playback](docs/reference/playback.md) deriv
 frames from recorded observations without changing the search history.
 
 `scripts/check_architecture.py` checks these import boundaries, including relative
-imports, and rejects undeclared modules. Place a new responsibility in the module
-map and its matching checks.
+imports, and rejects undeclared modules. Update the module map and import checks
+when adding a responsibility.
 
 ## Integration boundary
 
-The package accepts explicit inputs and produces versioned results. Its explicit
-`example` command downloads and checks two attributed teaching datasets. Broader data
+Broader data
 acquisition, study design, comparisons across runs, and manuscript composition
 belong to consuming projects. Exchange released software and result artifacts
 rather than importing another checkout.
 
-[Design contracts](DESIGN.md) define invariants, [reliability](RELIABILITY.md)
-covers verification and failure handling, and [Contributing](CONTRIBUTING.md)
-describes development.
+[Design contracts](DESIGN.md) · [Reliability](RELIABILITY.md) · [Contributing](CONTRIBUTING.md)

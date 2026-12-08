@@ -1,11 +1,11 @@
-# Reproduce the exact software environment
+# Recorded software environment
 
 To save the software and settings used for a search, run it in an execution
 workspace. The workspace includes the design request, the exact package file
 (`.whl`), the verified results, and a report. The report records the Python and
 dependency versions, operating system, architecture, start and end times,
 package checksum, source commit, search method, and evaluation counts.
-These details are recorded separately from the search results.
+The report is separate from the results.
 
 Install the release wheel into the active environment and keep the file.
 Provide its path and source commit when starting the search.

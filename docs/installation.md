@@ -14,10 +14,11 @@ uv add motif-balance
 uv run motif-balance --help
 ```
 
-Continue with the ArgR/Cra [README example](../README.md#try-a-design).
 In an existing uv project, run only `uv add motif-balance`.
 `uv add` records the dependency in your project and lockfile. `uv run` uses
 that project's environment.
+
+[README example](../README.md#try-a-design).
 
 SVG figures and HTML inspection work with the base installation. For PNG,
 animated GIF, and MP4 exports, add the visualization extra:

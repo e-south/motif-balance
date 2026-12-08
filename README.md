@@ -5,13 +5,13 @@
 [![Python](https://img.shields.io/pypi/pyversions/motif-balance)](https://github.com/e-south/motif-balance/blob/main/pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/e-south/motif-balance/blob/main/LICENSE)
 
-Supply motif models and a DNA length. Motif Balance searches for sequences that
+Motif Balance searches for sequences that
 strengthen the weakest desired match while optionally limiting unwanted matches.
 Inspect the motif sites, collect different arrangements, and expand each layout
 into sequence alternatives.
 
 [Documentation](https://github.com/e-south/motif-balance/blob/main/docs/README.md) ·
-[Supply motifs](https://github.com/e-south/motif-balance/blob/main/docs/motif-models.md) ·
+[Motif models](https://github.com/e-south/motif-balance/blob/main/docs/motif-models.md) ·
 [Python API](https://github.com/e-south/motif-balance/blob/main/docs/python-api.md)
 
 ## Try a design
@@ -108,12 +108,11 @@ Each arrangement returns **256 sequences** at the default output limit.
 Other designs can yield fewer alternatives. See [sequence expansion](https://github.com/e-south/motif-balance/blob/main/docs/expand-sequences.md)
 to change the limits or inspect the checks.
 
-Use new output names when repeating a step. The [Python tutorial](https://github.com/e-south/motif-balance/blob/main/docs/python-api.md)
-uses these same models throughout.
+Use new output names when repeating a step.
 
 ## Design with more motifs
 
-The same request can include more models. Prepare the twelve-model example,
+Prepare the twelve-model example,
 then use the ordinary design command:
 
 ```bash
@@ -131,8 +130,7 @@ sequence so far.
 ![Recorded improvements in the twelve-model search](https://raw.githubusercontent.com/e-south/motif-balance/a8d838d2258eef61e32f731fcef1d9f2f4d4e2a3/examples/twelve-motifs/playback.gif)
 
 [Repeat the example search](https://github.com/e-south/motif-balance/blob/main/examples/twelve-motifs/README.md#replay-the-recorded-search)
-to check its inputs, best sequence, and balance. Use the editable request above
-for a new design.
+to check its inputs, best sequence, and balance.
 
 Python 3.12–3.14 · Linux and macOS · [MIT license](https://github.com/e-south/motif-balance/blob/main/LICENSE) · [Contributing](https://github.com/e-south/motif-balance/blob/main/CONTRIBUTING.md)
 
