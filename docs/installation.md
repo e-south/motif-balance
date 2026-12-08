@@ -52,7 +52,7 @@ uv run python examples/argr-cra/prepare_inputs.py
 cd examples/argr-cra
 ```
 
-Continue with the [ArgR/Cra tutorial](quickstart.md) in that directory.
+Continue with the [Check and adapt a design](quickstart.md) in that directory.
 The separate [twelve-model example](../examples/twelve-motifs/README.md)
 runs from the repository root.
 

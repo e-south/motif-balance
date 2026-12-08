@@ -47,7 +47,7 @@ could replace the directory, making automatic deletion unsafe. Existing output p
 replaced, or repaired. Verify results again when consuming them; integrity checks
 are not access controls against later tampering.
 
-Manifests have a 64 MiB transport ceiling. Model and specification inputs have
+Manifests have a 64 MiB limit. Model and specification inputs have
 1 MB limits. Before the run, Motif Balance estimates the manifest size. When saving results,
 it independently checks the serialized byte count. Byte bounds do not replace schema,
 row-count, or score checks.

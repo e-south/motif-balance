@@ -98,10 +98,10 @@ substitute this operation. Equal evaluation counts match the number of complete
 candidate scores, not elapsed time: score cost also depends on length, motif
 widths, motif count and strand policy.
 
-## Budget, retention, and interpretation
+## Budget, retention, and selection
 
 Single-output searches retain at most 256 full unique evaluations: the exact
-highest-scoring candidates under the existing score and lexical ordering.
+highest-scoring candidates under the score and lexical ordering.
 Complete sequence identities and first-discovery indices remain in memory for
 exact uniqueness accounting and passive observations. Discarded match records
 do not affect search decisions, its RNG stream, selected winner or elite set.

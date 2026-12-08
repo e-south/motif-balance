@@ -8,9 +8,7 @@ Design one 60-base sequence with matches to twelve *E. coli* motif models. Each 
 
 The complete seed-839 run used 655,360 evaluations and reached balance **0.733**. Search took 27.3 minutes on an Apple M2 Pro with 16 GiB memory during other workstation activity.
 
-The blue curve follows the best balance encountered, and the orange point identifies the displayed DNA. The movie ends at evaluation 121,534, when the search reaches its final best score.
-
-Faint gray motif windows show eight current search candidates behind the best DNA.
+The blue curve follows the best balance encountered, and the orange point identifies the displayed DNA. The movie ends at evaluation 121,534, when the search reaches its final best score. Faint gray motif windows show eight current search candidates behind the best DNA.
 
 ## Design with your own request
 

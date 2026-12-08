@@ -109,6 +109,8 @@ parent must meet the floor. Expansion cannot supply a missing arrangement.
 Arrangement grouping does not enforce nucleotide separation. For a fixed-size
 set with an explicit distance requirement, use [portfolio selection](reference/portfolio-selection.md)
 on the full retained pool. Both operations require a design without positive
-`min_distance`. Verified loading checks file digests and stored scores. If you
+`min_distance`.
+
+Verified loading checks file digests and stored scores. If you
 kept the producer's bundle identity, pass `expected_bundle_id` to verify that
 identity as well.

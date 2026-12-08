@@ -143,7 +143,7 @@ from motif_balance.variants import load_library
 library = load_library(Path("library.json").read_bytes())
 ```
 
-Use `load_library` to read a saved library. It rejects duplicate keys and inputs above
+`load_library` rejects duplicate keys and inputs above
 64 MB, then reruns the bounded diversification operation. Scores, selected sites,
 allowed bases, substitution decisions, evaluation counts, rejection counts, and
 stopping reason must agree. Numerical comparisons allow only `1e-12` absolute

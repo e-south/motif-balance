@@ -35,9 +35,9 @@ uv run motif-balance example argr-cra --out argr-cra
 cd argr-cra
 ```
 
-`inputs/motifs/` contains the models, `SOURCE.json` records their origin, and
-`design.yaml` sets the request. The download is cached for reuse.
-[Preparation details](https://github.com/e-south/motif-balance/blob/main/examples/argr-cra/README.md).
+The example directory contains the motif profiles in `inputs/motifs/`,
+their source information in `SOURCE.json`, and the search settings in
+`design.yaml`. [Source and preparation](https://github.com/e-south/motif-balance/blob/main/examples/argr-cra/README.md).
 
 To see a model, start Python with `uv run python` and enter:
 

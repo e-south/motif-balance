@@ -16,7 +16,7 @@ bash ./scripts/verify
 ```
 
 Run relevant tests while editing and the full verification command before submitting.
-Add a regression test for behavior changes. Preserve the [scoring and selection
+Add a failing regression test before changing behavior. Preserve the [scoring and selection
 contracts](DESIGN.md); describe compatibility changes to scores or schemas explicitly.
 
 Source file, test, and script headers include the package name, repository-relative
@@ -26,7 +26,7 @@ path, brief purpose, and author attribution. In shell scripts, use comment lines
 
 Explain the problem, what changed and how you checked it. Update examples or
 command documentation when needed. Keep numerical changes separate from refactors.
-Public motif examples need source identifiers and redistribution terms.
+Sourced motif examples need source identifiers and redistribution terms.
 
 See the [security policy](SECURITY.md) for sensitive reports and the
 [release procedure](docs/reference/prerelease.md) for distribution builds.

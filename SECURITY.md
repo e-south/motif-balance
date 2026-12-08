@@ -17,8 +17,8 @@ before compilation or search.
 Readers enforce byte and record-count limits and reject symlinks. Bundle
 inspection pins the directory descriptor, reads each regular member at most
 once with `O_NOFOLLOW`, checks inode and size before and after the bounded read,
-and parses only that immutable byte snapshot. YAML uses safe duplicate-key
-rejection followed by strict schema validation.
+and parses only that immutable byte snapshot. YAML is parsed with a safe loader that rejects duplicate keys, then validated
+against the strict schema.
 
 Result inspection does not recursively search for result directories. It treats
 the supplied directory as a result bundle unless execution-source mode is selected

@@ -80,8 +80,8 @@ Replace the filename and identifier with your source. This reader expects an
 A/C/G/T probability matrix and declared background frequencies. It does not
 run MEME or apply smoothing. If the source contains zero probabilities, prepare
 positive probabilities explicitly and retain the conversion record rather than
-silently replacing zero values. Probability matrices have no known sample size;
-their smoothing parameters are distinct from count pseudocounts.
+silently replacing zero values. A probability matrix does not, by itself, specify the sample size.
+Its smoothing parameters are distinct from count pseudocounts.
 
 ## Write a motif model
 

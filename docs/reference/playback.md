@@ -32,7 +32,7 @@ The blue curve connects recorded snapshots. The orange point gives the score
 and evaluation count for the displayed DNA. Unequal spacing comes from the
 recorded counts on a logarithmic axis. HTML presents these observations at the
 chosen viewing rate.
-The recovery plot sits beside the duplex, whose scale stays fixed across frames.
+The score plot sits beside the duplex, whose scale stays fixed across frames.
 The score above the orange point gives the displayed candidate's balance. In the
 best-sequence view it is labeled *B* with subscript “best” and evaluation count *e*. Balance
 *B(s)* is the minimum normalized motif score *qᵢ(s)* for DNA sequence *s*. The

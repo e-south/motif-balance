@@ -188,7 +188,7 @@ A bundle checked against its own manifest is `self_consistent`. Supplying an
 independently trusted `--expected-bundle-id` makes it
 `externally_verified`. Execution inspection requires `--source execution`.
 The inspection status is `externally_verified` with all four independently recorded
-values (workspace ID, report checksum, wheel checksum, and source commit);
+values (workspace ID, receipt checksum, wheel checksum, and source commit);
 otherwise it is `readable_untrusted`.
 
 Exact distance review stops at the declared base-comparison limit. Large
