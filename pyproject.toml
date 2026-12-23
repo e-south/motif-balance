@@ -27,8 +27,8 @@ classifiers = [
 dependencies = [
   "numpy>=2.2,<3",
   "pydantic>=2.11,<3",
-  "pyyaml>=6.0.4,<7",
-  "typer>=0.19,<1",
+  "pyyaml>=6.0.5,<7",
+  "typer>=0.29.4,<1",
 ]
 
 [project.optional-dependencies]
@@ -49,15 +49,15 @@ motif-balance = "motif_balance.cli:app"
 
 [dependency-groups]
 dev = [
-  "hypothesis>=6.170.23,<7",
-  "mypy>=1.17,<3",
+  "hypothesis>=6.177.0,<7",
+  "mypy>=2.5.0,<3",
   "pip-audit>=2.9,<3",
   "pre-commit>=4.3,<5",
   "pytest>=8.4,<10",
   "pytest-cov>=6.2,<8",
-  "ruff>=0.12,<1",
+  "ruff>=0.17.7,<1",
   "twine>=7,<8",
-  "types-pyyaml>=6.0.12.20261122,<7",
+  "types-pyyaml>=6.0.12.20261216,<7",
 ]
 
 [tool.uv]
